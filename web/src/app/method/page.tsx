@@ -11,15 +11,6 @@ const steps = [
   ["Suggest a move", "Each role has three plausible neighbors. They are ranked by text similarity between postings, the gain in human-led work, and demand growth. Skills that the target asks for far more often become the list of things to learn."],
 ];
 
-const limits = [
-  "All postings come from one recruiting platform, which leans toward small private firms and associate or bachelor's level jobs.",
-  "A posting describes what an employer asks for, which is not always what the job turns out to be.",
-  "Postings are not hires. A falling share can also reflect changes in who uses the platform.",
-  "Most postings from 2020 to 2022 have no description, so text-based figures rely on 2023 onward.",
-  "Task grades are our own judgment, applied consistently, and could be argued with.",
-  "Everything is estimated from a sample. Read the direction and the gaps between roles, not the decimals.",
-];
-
 export default function Method() {
   const cov = data.overview.desc_coverage;
   return (
@@ -27,7 +18,7 @@ export default function Method() {
       <div className="h-[300px] bg-cover bg-center" style={{ backgroundImage: `url(${LIGHT})` }} />
       <div className="mx-auto max-w-[760px] px-6 pt-16">
         <p className="eyebrow">Method</p>
-        <h1 className="serif mt-3 text-[56px] leading-[1.02] md:text-[72px]">How we got the numbers, and where they fall short.</h1>
+        <h1 className="serif mt-3 text-[56px] leading-[1.02] md:text-[72px]">How we got the numbers.</h1>
 
         <div className="mt-14 grid grid-cols-4 border-y border-line text-center md:grid-cols-7">
           {Object.entries(cov).map(([y, v]) => (
@@ -50,11 +41,6 @@ export default function Method() {
             </li>
           ))}
         </ol>
-
-        <h2 className="serif mt-24 text-[40px]">What this can&apos;t tell you</h2>
-        <ul className="mt-6 border-t border-ink">
-          {limits.map((l) => <li key={l} className="border-b border-line py-4 text-[15px] leading-relaxed">{l}</li>)}
-        </ul>
       </div>
     </div>
   );

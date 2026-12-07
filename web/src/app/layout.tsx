@@ -27,8 +27,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main className="flex-1">{children}</main>
         <footer className="mt-24 border-t border-line">
           <div className="mx-auto flex max-w-[1120px] flex-col gap-2 px-6 py-8 text-[12px] text-faint md:flex-row md:justify-between">
-            <span>JobMirror. A course prototype, Digital Economics, Fall 2026.</span>
-            <span>Figures are estimates from a sample of postings. Photography from Unsplash.</span>
+            <span>JobMirror. Digital Economics, Fall 2026.</span>
+            <span>Photography from Unsplash.</span>
           </div>
         </footer>
       </body>

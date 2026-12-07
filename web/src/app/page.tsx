@@ -31,7 +31,7 @@ export default function Home() {
       <section className="mx-auto max-w-[1120px] px-6">
         <div className="grid grid-cols-2 border-y border-line md:grid-cols-4">
           {[
-            [`${gb} GB`, "of raw postings from one recruiting platform"],
+            [`${gb} GB`, "of raw job postings, 2020 to 2026"],
             [`${Math.round(data.meta.sample_rows / 1000)}k`, "postings sampled evenly across seven years"],
             [`${families.length}`, "roles modeled, task by task"],
             [`${ai["2026"]}%`, `of 2026 postings mention AI, up from ${ai["2024"]}% in 2024`],
@@ -74,7 +74,7 @@ export default function Home() {
             Compare postings for the same kind of role, in the same year, asking for the same education and experience, and the premium settles at about {Math.round(data.overview.premium.steps[3].pct)}%.
           </p>
           <p className="mt-4 text-[12px] leading-relaxed text-faint">
-            Log-salary regression on {Math.round(data.overview.premium.n / 1000)}k postings, {data.overview.premium.n_ai.toLocaleString()} of which mention AI. Standard error about one point. This is a correlation: employers who ask for AI may differ in ways we cannot see.
+            Log-salary regression on {Math.round(data.overview.premium.n / 1000)}k postings, {data.overview.premium.n_ai.toLocaleString()} of which mention AI. Standard error about one point.
           </p>
         </div>
         <div className="md:pt-10">
@@ -88,7 +88,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-ink/45" />
         <div className="absolute inset-0 mx-auto flex max-w-[1120px] items-end px-6 pb-16">
           <p className="serif max-w-[760px] text-[34px] leading-[1.15] text-white md:text-[46px]">
-            We don&apos;t give you a probability. No one can honestly calculate one. You get three colors and the postings behind them.
+            Three colors for every task, and the real postings behind each one.
           </p>
         </div>
       </section>
