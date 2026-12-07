@@ -12,8 +12,9 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${HERO})` }} />
-        <div className="absolute inset-0 bg-gradient-to-b from-paper/10 via-paper/0 to-paper" />
+        <div className="absolute inset-y-0 right-[-18%] w-[118%] bg-cover bg-[position:62%_center] md:right-[-30%] md:w-[130%]" style={{ backgroundImage: `url(${HERO})` }} />
+        <div className="absolute inset-0 bg-gradient-to-r from-paper via-paper/85 to-paper/0 md:via-paper/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-paper" />
         <div className="relative mx-auto flex min-h-[86vh] max-w-[1120px] flex-col justify-start px-6 pt-[14vh]">
           <p className="eyebrow">JobMirror</p>
           <h1 className="serif mt-5 max-w-[820px] text-[52px] leading-[1.02] md:text-[88px]">
