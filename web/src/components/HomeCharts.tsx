@@ -45,3 +45,22 @@ export function ShareChart() {
     />
   );
 }
+
+export function PremiumChart() {
+  const st = data.overview.premium.steps;
+  return (
+    <Chart
+      height={230}
+      option={{
+        grid: { left: 210, right: 60, top: 8, bottom: 8 },
+        xAxis: { type: "value", show: false, max: 50 },
+        yAxis: { type: "category", inverse: true, data: st.map((s) => s.label), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: "#1d1d1f", fontSize: 12 } },
+        series: [{
+          type: "bar", barWidth: 16,
+          data: st.map((s, i) => ({ value: s.pct, itemStyle: { color: i === st.length - 1 ? "#1d1d1f" : "#cfcabe" } })),
+          label: { show: true, position: "right", formatter: "+{c}%", color: "#1d1d1f", fontSize: 12 },
+        }],
+      }}
+    />
+  );
+}
