@@ -74,43 +74,57 @@
      "name": "登记现金与银行日记账",
      "level": "R",
      "prevalence": 51.7,
-     "why": "规则固定、输入已数字化，财务软件与银企直连可自动入账"
+     "why": "规则固定、输入已数字化，财务软件与银企直连可自动入账",
+     "name_en": "Record cash and bank journals",
+     "why_en": "Fixed rules and digital inputs. Accounting software with bank feeds books these automatically."
     },
     {
      "name": "银行对账与余额调节",
      "level": "R",
      "prevalence": 52.6,
-     "why": "流水与账面逐笔比对，自动对账工具已成熟"
+     "why": "流水与账面逐笔比对，自动对账工具已成熟",
+     "name_en": "Reconcile bank statements",
+     "why_en": "Line-by-line matching. Auto-reconciliation tools already do this well."
     },
     {
      "name": "审核报销单据与发票",
      "level": "Y",
      "prevalence": 69.1,
-     "why": "OCR 与规则引擎可初审，异常与合规判断仍需人确认"
+     "why": "OCR 与规则引擎可初审，异常与合规判断仍需人确认",
+     "name_en": "Review expense claims and invoices",
+     "why_en": "OCR and rules catch most issues. Exceptions and compliance calls still need a person."
     },
     {
      "name": "现金收付与保管",
      "level": "G",
      "prevalence": 55.6,
-     "why": "实物现金经手与安全责任无法交给软件"
+     "why": "实物现金经手与安全责任无法交给软件",
+     "name_en": "Handle and safeguard cash",
+     "why_en": "Physical cash and the liability for it stay with a person."
     },
     {
      "name": "跑银行与税务现场业务",
      "level": "G",
      "prevalence": 52.1,
-     "why": "需本人到场、签字或持 UKey 操作"
+     "why": "需本人到场、签字或持 UKey 操作",
+     "name_en": "Visit banks and tax offices",
+     "why_en": "Requires showing up in person, signing, or holding the security key."
     },
     {
      "name": "资金日报与报表编制",
      "level": "R",
      "prevalence": 48.8,
-     "why": "模板化汇总，AI 可直接生成并解读"
+     "why": "模板化汇总，AI 可直接生成并解读",
+     "name_en": "Prepare daily cash reports",
+     "why_en": "Template-based summaries that software can generate and annotate."
     },
     {
      "name": "票据与档案整理归档",
      "level": "Y",
      "prevalence": 40.6,
-     "why": "电子化归档可自动完成，纸质部分仍需人工"
+     "why": "电子化归档可自动完成，纸质部分仍需人工",
+     "name_en": "File and archive records",
+     "why_en": "Digital filing is automatic. Paper records still need hands."
     }
    ],
    "mix": {
@@ -169,31 +183,38 @@
    "skills": [
     {
      "name": "沟通能力",
-     "rate": 62.6
+     "rate": 62.6,
+     "name_en": "Communication"
     },
     {
      "name": "Excel/Office",
-     "rate": 39.3
+     "rate": 39.3,
+     "name_en": "Excel / Office"
     },
     {
      "name": "财务软件",
-     "rate": 29.3
+     "rate": 29.3,
+     "name_en": "Accounting software"
     },
     {
      "name": "证书",
-     "rate": 24.1
+     "rate": 24.1,
+     "name_en": "Certification"
     },
     {
      "name": "抗压",
-     "rate": 5.2
+     "rate": 5.2,
+     "name_en": "Resilience"
     },
     {
      "name": "数据分析",
-     "rate": 3.0
+     "rate": 3.0,
+     "name_en": "Data analysis"
     },
     {
      "name": "英语",
-     "rate": 2.3
+     "rate": 2.3,
+     "name_en": "English"
     }
    ],
    "samples": [
@@ -260,7 +281,9 @@
       "抗压"
      ]
     }
-   ]
+   ],
+   "name_en": "Cashier",
+   "blurb_en": "Handles cash, bank deposits and daily ledgers for a company."
   },
   {
    "id": "accountant",
@@ -287,43 +310,57 @@
      "name": "凭证录入与账务处理",
      "level": "R",
      "prevalence": 63.1,
-     "why": "标准分录规则明确，智能记账可自动生成"
+     "why": "标准分录规则明确，智能记账可自动生成",
+     "name_en": "Post journal entries",
+     "why_en": "Standard entries follow clear rules and are increasingly generated automatically."
     },
     {
      "name": "编制财务报表",
      "level": "R",
      "prevalence": 67.9,
-     "why": "取数与汇总高度模板化"
+     "why": "取数与汇总高度模板化",
+     "name_en": "Prepare financial statements",
+     "why_en": "Pulling and summarizing figures is highly templated."
     },
     {
      "name": "税务申报与筹划",
      "level": "Y",
      "prevalence": 64.2,
-     "why": "申报可自动化，筹划涉及判断与法律责任"
+     "why": "申报可自动化，筹划涉及判断与法律责任",
+     "name_en": "File taxes and plan tax strategy",
+     "why_en": "Filing can be automated. Planning involves judgment and legal liability."
     },
     {
      "name": "成本与预算分析",
      "level": "Y",
      "prevalence": 72.2,
-     "why": "AI 能快速出数和初步结论，业务解读需要人"
+     "why": "AI 能快速出数和初步结论，业务解读需要人",
+     "name_en": "Analyze costs and budgets",
+     "why_en": "Software produces the numbers fast. Explaining them to the business takes a person."
     },
     {
      "name": "配合审计与内控",
      "level": "G",
      "prevalence": 54.3,
-     "why": "需要与审计师沟通、对结论负责"
+     "why": "需要与审计师沟通、对结论负责",
+     "name_en": "Support audits and internal controls",
+     "why_en": "Means talking to auditors and standing behind the conclusions."
     },
     {
      "name": "费用审核与票据管理",
      "level": "Y",
      "prevalence": 54.4,
-     "why": "规则可自动初审，例外情况需人判断"
+     "why": "规则可自动初审，例外情况需人判断",
+     "name_en": "Check expenses and invoices",
+     "why_en": "Rules handle the first pass. Edge cases need human judgment."
     },
     {
      "name": "业务部门财务支持",
      "level": "G",
      "prevalence": 62.6,
-     "why": "跨部门沟通与解释，依赖人际信任"
+     "why": "跨部门沟通与解释，依赖人际信任",
+     "name_en": "Advise other departments",
+     "why_en": "Explaining finance to colleagues depends on trust and context."
     }
    ],
    "mix": {
@@ -386,31 +423,38 @@
    "skills": [
     {
      "name": "沟通能力",
-     "rate": 54.2
+     "rate": 54.2,
+     "name_en": "Communication"
     },
     {
      "name": "财务软件",
-     "rate": 49.5
+     "rate": 49.5,
+     "name_en": "Accounting software"
     },
     {
      "name": "Excel/Office",
-     "rate": 46.8
+     "rate": 46.8,
+     "name_en": "Excel / Office"
     },
     {
      "name": "证书",
-     "rate": 30.6
+     "rate": 30.6,
+     "name_en": "Certification"
     },
     {
      "name": "数据分析",
-     "rate": 15.5
+     "rate": 15.5,
+     "name_en": "Data analysis"
     },
     {
      "name": "抗压",
-     "rate": 10.5
+     "rate": 10.5,
+     "name_en": "Resilience"
     },
     {
      "name": "英语",
-     "rate": 3.8
+     "rate": 3.8,
+     "name_en": "English"
     }
    ],
    "samples": [
@@ -474,7 +518,9 @@
      "score": 0.07,
      "gap": []
     }
-   ]
+   ],
+   "name_en": "Accountant",
+   "blurb_en": "Keeps the books, closes the month and files taxes."
   },
   {
    "id": "cs",
@@ -501,43 +547,57 @@
      "name": "标准问题在线答复",
      "level": "R",
      "prevalence": 44.1,
-     "why": "智能客服与知识库已覆盖大部分常见问题"
+     "why": "智能客服与知识库已覆盖大部分常见问题",
+     "name_en": "Answer routine questions online",
+     "why_en": "Chatbots and knowledge bases already cover most common questions."
     },
     {
      "name": "电话回访与满意度调查",
      "level": "R",
      "prevalence": 24.3,
-     "why": "语音机器人可批量外呼并记录结果"
+     "why": "语音机器人可批量外呼并记录结果",
+     "name_en": "Run follow-up and satisfaction calls",
+     "why_en": "Voice bots can place these calls at scale and log the answers."
     },
     {
      "name": "工单记录与分类",
      "level": "R",
      "prevalence": 24.3,
-     "why": "对话可自动转写、打标签、生成工单"
+     "why": "对话可自动转写、打标签、生成工单",
+     "name_en": "Log and tag tickets",
+     "why_en": "Conversations can be transcribed, tagged and turned into tickets automatically."
     },
     {
      "name": "投诉与纠纷处理",
      "level": "G",
      "prevalence": 21.0,
-     "why": "情绪安抚与让步决策需要人"
+     "why": "情绪安抚与让步决策需要人",
+     "name_en": "Handle complaints and disputes",
+     "why_en": "Calming people down and deciding on concessions needs a person."
     },
     {
      "name": "复杂问题排查与协调",
      "level": "Y",
      "prevalence": 42.6,
-     "why": "AI 能检索方案，跨部门推动仍靠人"
+     "why": "AI 能检索方案，跨部门推动仍靠人",
+     "name_en": "Troubleshoot complex cases",
+     "why_en": "Software finds candidate fixes. Pushing other teams to act still takes a person."
     },
     {
      "name": "客户关系维护",
      "level": "G",
      "prevalence": 25.8,
-     "why": "长期信任关系依赖真人"
+     "why": "长期信任关系依赖真人",
+     "name_en": "Maintain customer relationships",
+     "why_en": "Long-term trust is built by people."
     },
     {
      "name": "产品意见收集反馈",
      "level": "Y",
      "prevalence": 6.6,
-     "why": "AI 可汇总聚类，提炼优先级需人判断"
+     "why": "AI 可汇总聚类，提炼优先级需人判断",
+     "name_en": "Collect product feedback",
+     "why_en": "Software can cluster feedback. Deciding what matters is a human call."
     }
    ],
    "mix": {
@@ -600,27 +660,33 @@
    "skills": [
     {
      "name": "沟通能力",
-     "rate": 55.0
+     "rate": 55.0,
+     "name_en": "Communication"
     },
     {
      "name": "普通话",
-     "rate": 25.4
+     "rate": 25.4,
+     "name_en": "Spoken Mandarin"
     },
     {
      "name": "Excel/Office",
-     "rate": 17.6
+     "rate": 17.6,
+     "name_en": "Excel / Office"
     },
     {
      "name": "抗压",
-     "rate": 13.4
+     "rate": 13.4,
+     "name_en": "Resilience"
     },
     {
      "name": "英语",
-     "rate": 3.8
+     "rate": 3.8,
+     "name_en": "English"
     },
     {
      "name": "数据分析",
-     "rate": 3.4
+     "rate": 3.4,
+     "name_en": "Data analysis"
     }
    ],
    "samples": [
@@ -684,7 +750,9 @@
       "PS/AI 设计软件"
      ]
     }
-   ]
+   ],
+   "name_en": "Customer Service Rep",
+   "blurb_en": "Answers customers by phone and chat and resolves their problems."
   },
   {
    "id": "hr",
@@ -711,43 +779,57 @@
      "name": "发布职位与筛选简历",
      "level": "R",
      "prevalence": 22.5,
-     "why": "简历解析与初筛匹配已大量自动化"
+     "why": "简历解析与初筛匹配已大量自动化",
+     "name_en": "Post jobs and screen resumes",
+     "why_en": "Resume parsing and first-round matching are widely automated."
     },
     {
      "name": "邀约面试与安排",
      "level": "R",
      "prevalence": 13.9,
-     "why": "日程协调与通知可由工具完成"
+     "why": "日程协调与通知可由工具完成",
+     "name_en": "Schedule interviews",
+     "why_en": "Calendar coordination and reminders are handled by tools."
     },
     {
      "name": "面试评估与录用决策",
      "level": "G",
      "prevalence": 36.9,
-     "why": "对人的判断与录用责任需要人"
+     "why": "对人的判断与录用责任需要人",
+     "name_en": "Interview and make hiring calls",
+     "why_en": "Judging people and owning the hire stays human."
     },
     {
      "name": "考勤与薪酬核算",
      "level": "R",
      "prevalence": 48.3,
-     "why": "规则计算，HR 系统可自动出结果"
+     "why": "规则计算，HR 系统可自动出结果",
+     "name_en": "Track attendance and run payroll",
+     "why_en": "Rule-based calculations that HR systems complete on their own."
     },
     {
      "name": "入离职与档案手续",
      "level": "Y",
      "prevalence": 40.7,
-     "why": "流程可线上化，特殊情况需人处理"
+     "why": "流程可线上化，特殊情况需人处理",
+     "name_en": "Process onboarding and exits",
+     "why_en": "Mostly online workflows, with exceptions handled by a person."
     },
     {
      "name": "员工关系与沟通",
      "level": "G",
      "prevalence": 49.5,
-     "why": "冲突调解与组织氛围依赖人"
+     "why": "冲突调解与组织氛围依赖人",
+     "name_en": "Manage employee relations",
+     "why_en": "Resolving conflict and keeping morale up depends on people."
     },
     {
      "name": "制度与流程建设",
      "level": "Y",
      "prevalence": 36.5,
-     "why": "AI 可起草，落地需结合组织实际"
+     "why": "AI 可起草，落地需结合组织实际",
+     "name_en": "Write policies and processes",
+     "why_en": "Software can draft them. Making them fit the company takes a person."
     }
    ],
    "mix": {
@@ -810,31 +892,38 @@
    "skills": [
     {
      "name": "沟通能力",
-     "rate": 42.1
+     "rate": 42.1,
+     "name_en": "Communication"
     },
     {
      "name": "Excel/Office",
-     "rate": 14.3
+     "rate": 14.3,
+     "name_en": "Excel / Office"
     },
     {
      "name": "抗压",
-     "rate": 9.8
+     "rate": 9.8,
+     "name_en": "Resilience"
     },
     {
      "name": "数据分析",
-     "rate": 5.4
+     "rate": 5.4,
+     "name_en": "Data analysis"
     },
     {
      "name": "证书",
-     "rate": 3.0
+     "rate": 3.0,
+     "name_en": "Certification"
     },
     {
      "name": "英语",
-     "rate": 2.8
+     "rate": 2.8,
+     "name_en": "English"
     },
     {
      "name": "驾照",
-     "rate": 2.4
+     "rate": 2.4,
+     "name_en": "Driver's license"
     }
    ],
    "samples": [
@@ -903,7 +992,9 @@
       "SQL"
      ]
     }
-   ]
+   ],
+   "name_en": "HR & Recruiting Specialist",
+   "blurb_en": "Finds candidates, runs onboarding and keeps payroll records straight."
   },
   {
    "id": "admin",
@@ -930,43 +1021,57 @@
      "name": "文档起草与资料整理",
      "level": "R",
      "prevalence": 40.3,
-     "why": "起草、排版、汇总是生成式 AI 强项"
+     "why": "起草、排版、汇总是生成式 AI 强项",
+     "name_en": "Draft and organize documents",
+     "why_en": "Drafting, formatting and summarizing are what generative tools do best."
     },
     {
      "name": "考勤与数据统计",
      "level": "R",
      "prevalence": 25.6,
-     "why": "规则化统计可自动完成"
+     "why": "规则化统计可自动完成",
+     "name_en": "Compile attendance and stats",
+     "why_en": "Rule-based counting that runs automatically."
     },
     {
      "name": "会议组织与纪要",
      "level": "Y",
      "prevalence": 21.0,
-     "why": "纪要可自动生成，现场组织仍需人"
+     "why": "纪要可自动生成，现场组织仍需人",
+     "name_en": "Organize meetings and take minutes",
+     "why_en": "Minutes can be generated. Running the room cannot."
     },
     {
      "name": "前台接待与访客",
      "level": "G",
      "prevalence": 32.2,
-     "why": "面对面接待与现场应变"
+     "why": "面对面接待与现场应变",
+     "name_en": "Greet visitors at the front desk",
+     "why_en": "Face-to-face reception and on-the-spot problem solving."
     },
     {
      "name": "办公用品采购与资产",
      "level": "Y",
      "prevalence": 28.6,
-     "why": "下单比价可自动，供应商沟通需人"
+     "why": "下单比价可自动，供应商沟通需人",
+     "name_en": "Buy supplies and track assets",
+     "why_en": "Ordering and price checks automate easily. Vendor relationships do not."
     },
     {
      "name": "后勤保障与环境维护",
      "level": "G",
      "prevalence": 43.6,
-     "why": "线下实务，依赖现场处理"
+     "why": "线下实务，依赖现场处理",
+     "name_en": "Keep the office running",
+     "why_en": "Physical upkeep that requires someone on site."
     },
     {
      "name": "员工活动策划",
      "level": "G",
      "prevalence": 23.0,
-     "why": "组织与现场执行需人"
+     "why": "组织与现场执行需人",
+     "name_en": "Plan team events",
+     "why_en": "Organizing and hosting people in person."
     }
    ],
    "mix": {
@@ -1029,35 +1134,43 @@
    "skills": [
     {
      "name": "沟通能力",
-     "rate": 52.8
+     "rate": 52.8,
+     "name_en": "Communication"
     },
     {
      "name": "Excel/Office",
-     "rate": 34.4
+     "rate": 34.4,
+     "name_en": "Excel / Office"
     },
     {
      "name": "抗压",
-     "rate": 9.2
+     "rate": 9.2,
+     "name_en": "Resilience"
     },
     {
      "name": "普通话",
-     "rate": 5.5
+     "rate": 5.5,
+     "name_en": "Spoken Mandarin"
     },
     {
      "name": "英语",
-     "rate": 4.9
+     "rate": 4.9,
+     "name_en": "English"
     },
     {
      "name": "数据分析",
-     "rate": 4.8
+     "rate": 4.8,
+     "name_en": "Data analysis"
     },
     {
      "name": "驾照",
-     "rate": 3.4
+     "rate": 3.4,
+     "name_en": "Driver's license"
     },
     {
      "name": "财务软件",
-     "rate": 3.3
+     "rate": 3.3,
+     "name_en": "Accounting software"
     }
    ],
    "samples": [
@@ -1121,7 +1234,9 @@
       "Python"
      ]
     }
-   ]
+   ],
+   "name_en": "Office Administrator",
+   "blurb_en": "Runs the front desk, supplies, meetings and paperwork."
   },
   {
    "id": "newmedia",
@@ -1148,43 +1263,57 @@
      "name": "文案与内容撰写",
      "level": "Y",
      "prevalence": 86.1,
-     "why": "AI 能大量产出初稿，品牌调性与判断需人把关"
+     "why": "AI 能大量产出初稿，品牌调性与判断需人把关",
+     "name_en": "Write posts and copy",
+     "why_en": "Drafts come cheap now. Brand voice and judgment still need an editor."
     },
     {
      "name": "短视频拍摄与剪辑",
      "level": "Y",
      "prevalence": 72.9,
-     "why": "AI 剪辑和生成工具普及快，创意与出镜仍靠人"
+     "why": "AI 剪辑和生成工具普及快，创意与出镜仍靠人",
+     "name_en": "Shoot and edit short video",
+     "why_en": "Editing tools are improving fast. Ideas and on-camera presence remain human."
     },
     {
      "name": "账号日常发布与维护",
      "level": "R",
      "prevalence": 70.2,
-     "why": "排期发布与基础互动可自动化"
+     "why": "排期发布与基础互动可自动化",
+     "name_en": "Publish and maintain accounts",
+     "why_en": "Scheduling and basic replies can run on autopilot."
     },
     {
      "name": "数据分析与复盘报告",
      "level": "R",
      "prevalence": 59.1,
-     "why": "平台数据拉取与报告生成已高度自动化"
+     "why": "平台数据拉取与报告生成已高度自动化",
+     "name_en": "Analyze performance and report",
+     "why_en": "Pulling platform data and writing reports is largely automated."
     },
     {
      "name": "活动策划与执行",
      "level": "Y",
      "prevalence": 69.2,
-     "why": "AI 可出方案，资源整合与执行需人"
+     "why": "AI 可出方案，资源整合与执行需人",
+     "name_en": "Plan campaigns",
+     "why_en": "Software can propose a plan. Pulling resources together takes a person."
     },
     {
      "name": "社群运营与用户互动",
      "level": "Y",
      "prevalence": 49.6,
-     "why": "机器人可回复，社群氛围需要真人经营"
+     "why": "机器人可回复，社群氛围需要真人经营",
+     "name_en": "Run communities and engage fans",
+     "why_en": "Bots can reply. A community needs a real host."
     },
     {
      "name": "合作与达人对接",
      "level": "G",
      "prevalence": 35.8,
-     "why": "商务谈判与关系维护依赖人"
+     "why": "商务谈判与关系维护依赖人",
+     "name_en": "Work with partners and creators",
+     "why_en": "Negotiation and relationships depend on people."
     }
    ],
    "mix": {
@@ -1247,35 +1376,43 @@
    "skills": [
     {
      "name": "剪辑",
-     "rate": 47.2
+     "rate": 47.2,
+     "name_en": "Video editing"
     },
     {
      "name": "沟通能力",
-     "rate": 46.2
+     "rate": 46.2,
+     "name_en": "Communication"
     },
     {
      "name": "数据分析",
-     "rate": 26.4
+     "rate": 26.4,
+     "name_en": "Data analysis"
     },
     {
      "name": "PS/AI 设计软件",
-     "rate": 14.2
+     "rate": 14.2,
+     "name_en": "Adobe suite"
     },
     {
      "name": "抗压",
-     "rate": 11.0
+     "rate": 11.0,
+     "name_en": "Resilience"
     },
     {
      "name": "Excel/Office",
-     "rate": 4.8
+     "rate": 4.8,
+     "name_en": "Excel / Office"
     },
     {
      "name": "AI 工具",
-     "rate": 4.8
+     "rate": 4.8,
+     "name_en": "AI tools"
     },
     {
      "name": "英语",
-     "rate": 3.3
+     "rate": 3.3,
+     "name_en": "English"
     }
    ],
    "samples": [
@@ -1344,7 +1481,9 @@
       "SQL"
      ]
     }
-   ]
+   ],
+   "name_en": "Social Media Operator",
+   "blurb_en": "Writes posts, edits short videos and grows brand accounts."
   },
   {
    "id": "telesales",
@@ -1371,37 +1510,49 @@
      "name": "名单筛选与外呼",
      "level": "R",
      "prevalence": 76.5,
-     "why": "语音机器人可完成批量初筛外呼"
+     "why": "语音机器人可完成批量初筛外呼",
+     "name_en": "Screen lists and make calls",
+     "why_en": "Voice bots can handle first-pass outbound calls in bulk."
     },
     {
      "name": "标准话术介绍产品",
      "level": "R",
      "prevalence": 43.4,
-     "why": "标准化讲解可由 AI 完成"
+     "why": "标准化讲解可由 AI 完成",
+     "name_en": "Pitch with a standard script",
+     "why_en": "Scripted product explanations are easy to automate."
     },
     {
      "name": "客户需求挖掘",
      "level": "Y",
      "prevalence": 45.7,
-     "why": "AI 可辅助分析，深度追问依赖人"
+     "why": "AI 可辅助分析，深度追问依赖人",
+     "name_en": "Dig into customer needs",
+     "why_en": "Software helps prepare. Good follow-up questions come from people."
     },
     {
      "name": "谈判与促成签单",
      "level": "G",
      "prevalence": 30.1,
-     "why": "临门一脚的说服与让步需要人"
+     "why": "临门一脚的说服与让步需要人",
+     "name_en": "Negotiate and close",
+     "why_en": "Persuasion and trade-offs at the final step need a person."
     },
     {
      "name": "客户信息录入跟进",
      "level": "R",
      "prevalence": 27.8,
-     "why": "CRM 可自动记录与提醒"
+     "why": "CRM 可自动记录与提醒",
+     "name_en": "Log leads and follow-ups",
+     "why_en": "CRMs record and remind automatically."
     },
     {
      "name": "老客户维护",
      "level": "G",
      "prevalence": 48.0,
-     "why": "长期关系依赖信任"
+     "why": "长期关系依赖信任",
+     "name_en": "Look after repeat clients",
+     "why_en": "Ongoing relationships rely on trust."
     }
    ],
    "mix": {
@@ -1464,23 +1615,28 @@
    "skills": [
     {
      "name": "沟通能力",
-     "rate": 72.0
+     "rate": 72.0,
+     "name_en": "Communication"
     },
     {
      "name": "普通话",
-     "rate": 24.1
+     "rate": 24.1,
+     "name_en": "Spoken Mandarin"
     },
     {
      "name": "抗压",
-     "rate": 23.6
+     "rate": 23.6,
+     "name_en": "Resilience"
     },
     {
      "name": "Excel/Office",
-     "rate": 6.6
+     "rate": 6.6,
+     "name_en": "Excel / Office"
     },
     {
      "name": "数据分析",
-     "rate": 2.4
+     "rate": 2.4,
+     "name_en": "Data analysis"
     }
    ],
    "samples": [
@@ -1545,7 +1701,9 @@
       "PS/AI 设计软件"
      ]
     }
-   ]
+   ],
+   "name_en": "Telesales Rep",
+   "blurb_en": "Calls lists of prospects and closes sales by phone."
   },
   {
    "id": "trade",
@@ -1572,37 +1730,49 @@
      "name": "询盘回复与外文邮件",
      "level": "R",
      "prevalence": 77.4,
-     "why": "机器翻译与写作辅助质量已很高"
+     "why": "机器翻译与写作辅助质量已很高",
+     "name_en": "Reply to inquiries in English",
+     "why_en": "Machine translation and writing assistants are already very good."
     },
     {
      "name": "客户开发与渠道搜寻",
      "level": "Y",
      "prevalence": 67.8,
-     "why": "AI 可批量搜集线索，筛选判断需人"
+     "why": "AI 可批量搜集线索，筛选判断需人",
+     "name_en": "Find buyers and channels",
+     "why_en": "Software can gather leads in bulk. Choosing the right ones is a judgment call."
     },
     {
      "name": "商务谈判与签约",
      "level": "G",
      "prevalence": 48.9,
-     "why": "价格谈判与合同责任需人"
+     "why": "价格谈判与合同责任需人",
+     "name_en": "Negotiate prices and contracts",
+     "why_en": "Pricing and contract liability stay with a person."
     },
     {
      "name": "订单跟进与单证处理",
      "level": "Y",
      "prevalence": 70.8,
-     "why": "单证可自动生成，异常协调需人"
+     "why": "单证可自动生成，异常协调需人",
+     "name_en": "Track orders and shipping papers",
+     "why_en": "Documents generate automatically. Problems still need someone to sort them out."
     },
     {
      "name": "客户关系与售后",
      "level": "G",
      "prevalence": 66.6,
-     "why": "跨文化信任关系依赖真人"
+     "why": "跨文化信任关系依赖真人",
+     "name_en": "Keep clients happy after sale",
+     "why_en": "Cross-cultural trust is built by people."
     },
     {
      "name": "展会与出差拜访",
      "level": "G",
      "prevalence": 31.8,
-     "why": "必须线下到场"
+     "why": "必须线下到场",
+     "name_en": "Attend trade fairs and visit clients",
+     "why_en": "You have to be there."
     }
    ],
    "mix": {
@@ -1665,35 +1835,43 @@
    "skills": [
     {
      "name": "英语",
-     "rate": 73.3
+     "rate": 73.3,
+     "name_en": "English"
     },
     {
      "name": "沟通能力",
-     "rate": 66.7
+     "rate": 66.7,
+     "name_en": "Communication"
     },
     {
      "name": "Excel/Office",
-     "rate": 23.0
+     "rate": 23.0,
+     "name_en": "Excel / Office"
     },
     {
      "name": "抗压",
-     "rate": 19.6
+     "rate": 19.6,
+     "name_en": "Resilience"
     },
     {
      "name": "数据分析",
-     "rate": 9.6
+     "rate": 9.6,
+     "name_en": "Data analysis"
     },
     {
      "name": "证书",
-     "rate": 3.1
+     "rate": 3.1,
+     "name_en": "Certification"
     },
     {
      "name": "财务软件",
-     "rate": 3.0
+     "rate": 3.0,
+     "name_en": "Accounting software"
     },
     {
      "name": "PS/AI 设计软件",
-     "rate": 3.0
+     "rate": 3.0,
+     "name_en": "Adobe suite"
     }
    ],
    "samples": [
@@ -1762,7 +1940,9 @@
       "Python"
      ]
     }
-   ]
+   ],
+   "name_en": "Foreign Trade Rep",
+   "blurb_en": "Wins overseas buyers and moves export orders from quote to shipment."
   },
   {
    "id": "dev",
@@ -1789,37 +1969,49 @@
      "name": "编写业务代码",
      "level": "Y",
      "prevalence": 94.9,
-     "why": "AI 编程助手可生成大量代码，正确性与架构需人负责"
+     "why": "AI 编程助手可生成大量代码，正确性与架构需人负责",
+     "name_en": "Write application code",
+     "why_en": "Coding assistants write a lot of it. Correctness and architecture remain your responsibility."
     },
     {
      "name": "单元测试与调试",
      "level": "Y",
      "prevalence": 44.7,
-     "why": "AI 可写测试与定位问题，复杂故障仍需人"
+     "why": "AI 可写测试与定位问题，复杂故障仍需人",
+     "name_en": "Test and debug",
+     "why_en": "Tools write tests and point at bugs. Hard failures still need a person."
     },
     {
      "name": "需求分析与方案设计",
      "level": "G",
      "prevalence": 86.2,
-     "why": "理解业务与权衡取舍需要人"
+     "why": "理解业务与权衡取舍需要人",
+     "name_en": "Analyze requirements and design systems",
+     "why_en": "Understanding the business and making trade-offs is human work."
     },
     {
      "name": "文档编写",
      "level": "R",
      "prevalence": 29.2,
-     "why": "接口文档与说明可自动生成"
+     "why": "接口文档与说明可自动生成",
+     "name_en": "Write documentation",
+     "why_en": "API docs and READMEs can be generated."
     },
     {
      "name": "系统维护与优化",
      "level": "Y",
      "prevalence": 70.5,
-     "why": "AI 能给出建议，线上决策需人"
+     "why": "AI 能给出建议，线上决策需人",
+     "name_en": "Maintain and optimize systems",
+     "why_en": "Tools suggest fixes. Production decisions are yours."
     },
     {
      "name": "跨团队协作沟通",
      "level": "G",
      "prevalence": 73.2,
-     "why": "对齐目标与推动落地依赖人"
+     "why": "对齐目标与推动落地依赖人",
+     "name_en": "Coordinate with other teams",
+     "why_en": "Aligning goals and getting things shipped depends on people."
     }
    ],
    "mix": {
@@ -1883,35 +2075,43 @@
    "skills": [
     {
      "name": "沟通能力",
-     "rate": 51.2
+     "rate": 51.2,
+     "name_en": "Communication"
     },
     {
      "name": "Java",
-     "rate": 48.3
+     "rate": 48.3,
+     "name_en": "Java"
     },
     {
      "name": "SQL",
-     "rate": 35.5
+     "rate": 35.5,
+     "name_en": "SQL"
     },
     {
      "name": "前端框架",
-     "rate": 22.8
+     "rate": 22.8,
+     "name_en": "Vue / React"
     },
     {
      "name": "Python",
-     "rate": 15.1
+     "rate": 15.1,
+     "name_en": "Python"
     },
     {
      "name": "AI 工具",
-     "rate": 8.8
+     "rate": 8.8,
+     "name_en": "AI tools"
     },
     {
      "name": "抗压",
-     "rate": 6.9
+     "rate": 6.9,
+     "name_en": "Resilience"
     },
     {
      "name": "英语",
-     "rate": 5.9
+     "rate": 5.9,
+     "name_en": "English"
     }
    ],
    "samples": [
@@ -1980,7 +2180,9 @@
       "PS/AI 设计软件"
      ]
     }
-   ]
+   ],
+   "name_en": "Software Developer",
+   "blurb_en": "Builds and maintains web and backend systems."
   },
   {
    "id": "designer",
@@ -2007,37 +2209,49 @@
      "name": "海报与物料设计",
      "level": "R",
      "prevalence": 36.3,
-     "why": "生成式设计工具可快速出图"
+     "why": "生成式设计工具可快速出图",
+     "name_en": "Design posters and print materials",
+     "why_en": "Image generators turn these around in minutes."
     },
     {
      "name": "电商主图与详情页",
      "level": "R",
      "prevalence": 13.7,
-     "why": "AI 商品图生成已大规模应用"
+     "why": "AI 商品图生成已大规模应用",
+     "name_en": "Make product images and store pages",
+     "why_en": "Generated product imagery is already used at scale."
     },
     {
      "name": "品牌视觉体系",
      "level": "G",
      "prevalence": 33.4,
-     "why": "品牌定位与审美判断需人"
+     "why": "品牌定位与审美判断需人",
+     "name_en": "Build brand identity",
+     "why_en": "Positioning and taste are human decisions."
     },
     {
      "name": "界面与交互设计",
      "level": "Y",
      "prevalence": 13.3,
-     "why": "AI 可出方案，体验取舍需人"
+     "why": "AI 可出方案，体验取舍需人",
+     "name_en": "Design interfaces",
+     "why_en": "Tools offer layouts. Experience trade-offs need a designer."
     },
     {
      "name": "需求沟通与提案",
      "level": "G",
      "prevalence": 74.9,
-     "why": "理解客户意图与说服需要人"
+     "why": "理解客户意图与说服需要人",
+     "name_en": "Meet clients and pitch ideas",
+     "why_en": "Reading what a client wants and winning them over is personal."
     },
     {
      "name": "修图与素材处理",
      "level": "R",
      "prevalence": 46.1,
-     "why": "AI 修图与抠图已成熟"
+     "why": "AI 修图与抠图已成熟",
+     "name_en": "Retouch and prepare assets",
+     "why_en": "Retouching and cut-outs are mature automated features."
     }
    ],
    "mix": {
@@ -2100,35 +2314,43 @@
    "skills": [
     {
      "name": "沟通能力",
-     "rate": 59.9
+     "rate": 59.9,
+     "name_en": "Communication"
     },
     {
      "name": "PS/AI 设计软件",
-     "rate": 36.9
+     "rate": 36.9,
+     "name_en": "Adobe suite"
     },
     {
      "name": "Excel/Office",
-     "rate": 9.8
+     "rate": 9.8,
+     "name_en": "Excel / Office"
     },
     {
      "name": "剪辑",
-     "rate": 6.4
+     "rate": 6.4,
+     "name_en": "Video editing"
     },
     {
      "name": "抗压",
-     "rate": 6.1
+     "rate": 6.1,
+     "name_en": "Resilience"
     },
     {
      "name": "AI 工具",
-     "rate": 5.7
+     "rate": 5.7,
+     "name_en": "AI tools"
     },
     {
      "name": "英语",
-     "rate": 2.8
+     "rate": 2.8,
+     "name_en": "English"
     },
     {
      "name": "证书",
-     "rate": 2.6
+     "rate": 2.6,
+     "name_en": "Certification"
     }
    ],
    "samples": [
@@ -2196,7 +2418,9 @@
       "抗压"
      ]
     }
-   ]
+   ],
+   "name_en": "Graphic Designer",
+   "blurb_en": "Produces posters, product images and brand visuals."
   },
   {
    "id": "data",
@@ -2223,37 +2447,49 @@
      "name": "数据清洗与取数",
      "level": "R",
      "prevalence": 44.7,
-     "why": "AI 可写 SQL 与清洗脚本"
+     "why": "AI 可写 SQL 与清洗脚本",
+     "name_en": "Clean and pull data",
+     "why_en": "Assistants write the SQL and cleaning scripts."
     },
     {
      "name": "报表制作与看板",
      "level": "R",
      "prevalence": 47.6,
-     "why": "自动化报表与 AI 生成图表已普及"
+     "why": "自动化报表与 AI 生成图表已普及",
+     "name_en": "Build reports and dashboards",
+     "why_en": "Automated reporting and generated charts are standard."
     },
     {
      "name": "业务分析与洞察",
      "level": "Y",
      "prevalence": 93.2,
-     "why": "AI 能给出初步结论，业务判断需人"
+     "why": "AI 能给出初步结论，业务判断需人",
+     "name_en": "Find business insights",
+     "why_en": "Tools produce a first read. Business judgment comes from people."
     },
     {
      "name": "指标体系与数据规划",
      "level": "G",
      "prevalence": 44.2,
-     "why": "需要理解业务目标并对口径负责"
+     "why": "需要理解业务目标并对口径负责",
+     "name_en": "Define metrics and data plans",
+     "why_en": "Requires knowing the goals and owning the definitions."
     },
     {
      "name": "建模与预测",
      "level": "Y",
      "prevalence": 41.3,
-     "why": "AutoML 能完成大部分建模，选题与解释需人"
+     "why": "AutoML 能完成大部分建模，选题与解释需人",
+     "name_en": "Model and forecast",
+     "why_en": "AutoML builds most models. Choosing the question and explaining results is human."
     },
     {
      "name": "跨部门沟通汇报",
      "level": "G",
      "prevalence": 70.9,
-     "why": "影响决策依赖人"
+     "why": "影响决策依赖人",
+     "name_en": "Present findings to stakeholders",
+     "why_en": "Influencing decisions depends on people."
     }
    ],
    "mix": {
@@ -2308,35 +2544,43 @@
    "skills": [
     {
      "name": "数据分析",
-     "rate": 78.2
+     "rate": 78.2,
+     "name_en": "Data analysis"
     },
     {
      "name": "沟通能力",
-     "rate": 56.8
+     "rate": 56.8,
+     "name_en": "Communication"
     },
     {
      "name": "Excel/Office",
-     "rate": 43.7
+     "rate": 43.7,
+     "name_en": "Excel / Office"
     },
     {
      "name": "SQL",
-     "rate": 41.7
+     "rate": 41.7,
+     "name_en": "SQL"
     },
     {
      "name": "Python",
-     "rate": 28.6
+     "rate": 28.6,
+     "name_en": "Python"
     },
     {
      "name": "抗压",
-     "rate": 11.2
+     "rate": 11.2,
+     "name_en": "Resilience"
     },
     {
      "name": "AI 工具",
-     "rate": 8.3
+     "rate": 8.3,
+     "name_en": "AI tools"
     },
     {
      "name": "英语",
-     "rate": 7.3
+     "rate": 7.3,
+     "name_en": "English"
     }
    ],
    "samples": [
@@ -2400,7 +2644,9 @@
       "PS/AI 设计软件"
      ]
     }
-   ]
+   ],
+   "name_en": "Data Analyst",
+   "blurb_en": "Pulls data, builds reports and explains what the numbers mean."
   },
   {
    "id": "qc",
@@ -2427,37 +2673,49 @@
      "name": "外观与尺寸检验",
      "level": "Y",
      "prevalence": 50.4,
-     "why": "机器视觉在标准化产线已部分替代"
+     "why": "机器视觉在标准化产线已部分替代",
+     "name_en": "Inspect appearance and dimensions",
+     "why_en": "Machine vision has replaced part of this on standardized lines."
     },
     {
      "name": "检验记录与报表",
      "level": "R",
      "prevalence": 18.7,
-     "why": "数据可自动采集并生成报表"
+     "why": "数据可自动采集并生成报表",
+     "name_en": "Record results and reports",
+     "why_en": "Data can be captured and reported automatically."
     },
     {
      "name": "来料与成品抽检",
      "level": "Y",
      "prevalence": 20.3,
-     "why": "自动检测设备普及中，非标场景仍需人"
+     "why": "自动检测设备普及中，非标场景仍需人",
+     "name_en": "Sample incoming and finished goods",
+     "why_en": "Automated testing is spreading. Non-standard items still need people."
     },
     {
      "name": "不合格品处理",
      "level": "G",
      "prevalence": 21.6,
-     "why": "判定与现场处置需要人担责"
+     "why": "判定与现场处置需要人担责",
+     "name_en": "Handle defective products",
+     "why_en": "Ruling on defects and acting on the floor carries accountability."
     },
     {
      "name": "质量问题分析改善",
      "level": "Y",
      "prevalence": 14.3,
-     "why": "AI 可辅助归因，改善落地需人"
+     "why": "AI 可辅助归因，改善落地需人",
+     "name_en": "Analyze and fix quality issues",
+     "why_en": "Software helps trace causes. Making fixes stick takes a person."
     },
     {
      "name": "体系与标准执行",
      "level": "G",
      "prevalence": 28.5,
-     "why": "审核与对外认证需人负责"
+     "why": "审核与对外认证需人负责",
+     "name_en": "Apply standards and certifications",
+     "why_en": "Audits and external certification need a responsible person."
     }
    ],
    "mix": {
@@ -2518,15 +2776,18 @@
    "skills": [
     {
      "name": "沟通能力",
-     "rate": 18.5
+     "rate": 18.5,
+     "name_en": "Communication"
     },
     {
      "name": "英语",
-     "rate": 7.3
+     "rate": 7.3,
+     "name_en": "English"
     },
     {
      "name": "Excel/Office",
-     "rate": 5.1
+     "rate": 5.1,
+     "name_en": "Excel / Office"
     }
    ],
    "samples": [
@@ -2596,7 +2857,14 @@
       "SQL"
      ]
     }
-   ]
+   ],
+   "name_en": "Quality Inspector",
+   "blurb_en": "Checks materials and finished goods against spec on the factory floor."
   }
- ]
+ ],
+ "actions_en": {
+  "R": "Hand it off. Learn the tool that does it and spend the hours you save elsewhere.",
+  "Y": "Work alongside it. Let software draft, and own the review and the final call.",
+  "G": "Lean in. This is where you are hard to replace, so collect proof of it."
+ }
 }

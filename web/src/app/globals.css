@@ -1,23 +1,40 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-red: #e5484d;
-  --color-yellow: #f5a524;
-  --color-green: #30a46c;
-  --color-ink: #0f172a;
-  --color-brand: #3b5bdb;
+  --color-paper: #fbfaf7;
+  --color-sand: #f2efe8;
+  --color-ink: #1d1d1f;
+  --color-mute: #6e6e73;
+  --color-faint: #a1a1a6;
+  --color-line: #e3e0d8;
+  --color-auto: #c4553a;
+  --color-assist: #c99a3b;
+  --color-human: #4c7a64;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Tight Variable", "Helvetica Neue", Arial, sans-serif;
 }
 
+html { background: #fbfaf7; }
 body {
-  background: #f7f8fa;
-  color: #0f172a;
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  background: #fbfaf7;
+  color: #1d1d1f;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.003em;
 }
 
-.card {
-  @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm;
-}
+.serif { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6e6e73; }
+.rule { border-top: 1px solid #e3e0d8; }
 
 input[type="range"] {
-  accent-color: #3b5bdb;
+  -webkit-appearance: none; appearance: none; width: 100%; height: 2px; background: #e3e0d8; outline: none;
 }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #1d1d1f; cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #1d1d1f; cursor: pointer; }
+
+::selection { background: #1d1d1f; color: #fbfaf7; }
+
+@media print { header, footer, .no-print { display: none !important; } }
