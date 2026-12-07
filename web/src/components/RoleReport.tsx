@@ -6,7 +6,7 @@ import Chart, { axis } from "./Chart";
 import MixBar from "./MixBar";
 import { Family, LEVEL, Level, byId, city, data, edu, exp, years, LIGHT } from "@/lib/data";
 
-const lc = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const lc = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 
 interface Mine { name: string; level: Level; reasons: string[]; share: number }
 
@@ -212,7 +212,7 @@ export default function RoleReport({ f }: { f: Family }) {
             </div>
             <p className="self-center text-[14px] leading-relaxed text-mute">
               {f.premium.pct !== null
-                ? <>In {f.name_en.toLowerCase()} postings since 2023, those that ask for AI skills pay <span className="text-ink">{f.premium.pct >= 0 ? `${Math.round(f.premium.pct)}% more` : `${Math.abs(Math.round(f.premium.pct))}% less`}</span> at the median. This is a raw comparison within one role; see the home page for the controlled estimate.</>
+                ? <>In {f.name_en} postings since 2023, those that ask for AI skills pay <span className="text-ink">{f.premium.pct >= 0 ? `${Math.round(f.premium.pct)}% more` : `${Math.abs(Math.round(f.premium.pct))}% less`}</span> at the median. This is a raw comparison within one role; see the home page for the controlled estimate.</>
                 : <>Fewer than 20 postings for this role mention AI, too few to compare pay reliably. Across all roles the controlled premium is about {Math.round(data.overview.premium.steps[3].pct)}%.</>}
             </p>
           </div>
@@ -268,8 +268,8 @@ export default function RoleReport({ f }: { f: Family }) {
             <div>
               <div className="serif text-[26px]">By month three</div>
               <ol className="mt-4 space-y-4 text-[15px] leading-relaxed">
-                {bestF && best.gap.length > 0 && <li className="flex gap-4"><span className="tabular-nums text-faint">1</span><span>Get working knowledge of {best.gap.map((g) => bestF.skills.find((s) => s.name === g)?.name_en ?? g).join(", ")}, the skills {bestF.name_en.toLowerCase()} postings ask for most.</span></li>}
-                {bestF && <li className="flex gap-4"><span className="tabular-nums text-faint">2</span><span>Ask for one project that overlaps with {bestF.name_en.toLowerCase()} work, so you have something concrete to show.</span></li>}
+                {bestF && best.gap.length > 0 && <li className="flex gap-4"><span className="tabular-nums text-faint">1</span><span>Get working knowledge of {best.gap.map((g) => bestF.skills.find((s) => s.name === g)?.name_en ?? g).join(", ")}, the skills {bestF.name_en} postings ask for most.</span></li>}
+                {bestF && <li className="flex gap-4"><span className="tabular-nums text-faint">2</span><span>Ask for one project that overlaps with {bestF.name_en} work, so you have something concrete to show.</span></li>}
                 {G[0] && <li className="flex gap-4"><span className="tabular-nums text-faint">3</span><span>Take on more of <b className="font-medium">{lc(G[0].name_en)}</b>. It is the part of the job that is hardest to hand off.</span></li>}
                 <li className="flex gap-4"><span className="tabular-nums text-faint">4</span><span>Come back, move the sliders again, and compare.</span></li>
               </ol>
