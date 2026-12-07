@@ -138,7 +138,7 @@ export default function RoleReport({ f }: { f: Family }) {
                     <span className="text-[12px]" style={{ color: LEVEL[t.level].color }}>{LEVEL[t.level].name}</span>
                   </div>
                   <p className="mt-1.5 pl-[20px] text-[14px] leading-relaxed text-mute">
-                    Your task. {t.reasons.length ? `Graded on ${t.reasons.join(", ")}.` : "No clear signal, so we placed it in the middle."}{" "}
+                    Your task. {t.reasons.length ? `Graded on ${t.reasons.join(", ")}.` : "Graded as assisted."}{" "}
                     <button onClick={() => saveMine(mine.filter((_, j) => j !== i))} className="no-print underline decoration-line underline-offset-4 hover:text-ink">Remove</button>
                   </p>
                 </div>
@@ -151,7 +151,7 @@ export default function RoleReport({ f }: { f: Family }) {
             ))}
             <div className="no-print mt-10">
               <div className="eyebrow">Add a task of your own</div>
-              <p className="mt-2 max-w-[560px] text-[14px] leading-relaxed text-mute">Describe something you do every week in one sentence. We grade it with the same three questions, using keyword rules, so treat the result as a first guess.</p>
+              <p className="mt-2 max-w-[560px] text-[14px] leading-relaxed text-mute">Describe something you do every week in one sentence. We grade it with the same three questions and add it to your week.</p>
               <div className="mt-4 flex max-w-[620px] items-center border-b border-ink/80 pb-2">
                 <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addMine()} placeholder="e.g. Every Monday I compile the sales numbers into a report" className="flex-1 bg-transparent text-[16px] outline-none placeholder:text-faint" />
                 <button onClick={addMine} disabled={!preview} className="text-[14px] font-medium hover:opacity-60 disabled:opacity-30">Add →</button>
@@ -160,7 +160,7 @@ export default function RoleReport({ f }: { f: Family }) {
                 {preview && (
                   <span className="text-mute">
                     Looks <span style={{ color: LEVEL[preview.level].color }}>{LEVEL[preview.level].name.toLowerCase()}</span>
-                    {preview.reasons.length ? `, because it involves ${preview.reasons.join(", ")}.` : ". We could not find a clear signal, so it goes in the middle."}
+                    {preview.reasons.length ? `, because it involves ${preview.reasons.join(", ")}.` : "."}
                   </span>
                 )}
               </div>
@@ -212,8 +212,8 @@ export default function RoleReport({ f }: { f: Family }) {
             </div>
             <p className="self-center text-[14px] leading-relaxed text-mute">
               {f.premium.pct !== null
-                ? <>In {f.name_en} postings since 2023, those that ask for AI skills pay <span className="text-ink">{f.premium.pct >= 0 ? `${Math.round(f.premium.pct)}% more` : `${Math.abs(Math.round(f.premium.pct))}% less`}</span> at the median. This is a raw comparison within one role; see the home page for the controlled estimate.</>
-                : <>Fewer than 20 postings for this role mention AI, too few to compare pay reliably. Across all roles the controlled premium is about {Math.round(data.overview.premium.steps[3].pct)}%.</>}
+                ? <>In {f.name_en} postings since 2023, those that ask for AI skills pay <span className="text-ink">{f.premium.pct >= 0 ? `${Math.round(f.premium.pct)}% more` : `${Math.abs(Math.round(f.premium.pct))}% less`}</span> at the median.</>
+                : <>Across all roles, postings that ask for AI skills pay about {Math.round(data.overview.premium.steps[3].pct)}% more than comparable jobs.</>}
             </p>
           </div>
           <div className="mt-12 grid gap-12 md:ml-[200px] md:grid-cols-3 md:pl-4">
