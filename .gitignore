@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+*.csv
+*.zip
+samples/
+pipeline_output/
+.DS_Store
+__pycache__/
+next-env.d.ts
