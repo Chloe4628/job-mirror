@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-red: #e5484d;
+  --color-yellow: #f5a524;
+  --color-green: #30a46c;
+  --color-ink: #0f172a;
+  --color-brand: #3b5bdb;
+}
+
+body {
+  background: #f7f8fa;
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+.card {
+  @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm;
+}
+
+input[type="range"] {
+  accent-color: #3b5bdb;
+}
