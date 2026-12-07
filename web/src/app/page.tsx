@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Search from "@/components/Search";
 import MixBar from "@/components/MixBar";
-import { AiChart, ShareChart } from "@/components/HomeCharts";
+import { AiChart, ShareChart, PremiumChart } from "@/components/HomeCharts";
 import { data, families, LEVEL, HERO, WINDOW, Level } from "@/lib/data";
 
 export default function Home() {
@@ -61,6 +61,25 @@ export default function Home() {
             Index, 2020 = 100.
           </p>
           <div className="mt-8"><ShareChart /></div>
+        </div>
+      </section>
+
+      <section className="mx-auto mt-28 grid max-w-[1120px] gap-16 px-6 md:grid-cols-[1fr_1.2fr]">
+        <div>
+          <p className="eyebrow">Signal 3</p>
+          <h2 className="serif mt-3 text-[36px] leading-tight">Knowing AI pays, though less than it first appears.</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-mute">
+            Since 2023, postings that ask for AI skills offer a median ¥{data.overview.premium.median_ai.toLocaleString()} a month, against
+            ¥{data.overview.premium.median_other.toLocaleString()} for the rest. Much of that gap is about who is hiring and for what.
+            Compare postings for the same kind of role, in the same year, asking for the same education and experience, and the premium settles at about {Math.round(data.overview.premium.steps[3].pct)}%.
+          </p>
+          <p className="mt-4 text-[12px] leading-relaxed text-faint">
+            Log-salary regression on {Math.round(data.overview.premium.n / 1000)}k postings, {data.overview.premium.n_ai.toLocaleString()} of which mention AI. Standard error about one point. This is a correlation: employers who ask for AI may differ in ways we cannot see.
+          </p>
+        </div>
+        <div className="md:pt-10">
+          <div className="eyebrow mb-4">Pay premium for mentioning AI, as we compare more like with like</div>
+          <PremiumChart />
         </div>
       </section>
 

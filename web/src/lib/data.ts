@@ -8,11 +8,11 @@ export interface Family {
   id: string; name: string; name_en: string; blurb_en: string; pattern: string; aliases: string[]; n_total: number; n_text: number;
   tasks: Task[]; mix: Record<Level, number>; trend: Record<string, number>; salary: Record<string, number | null>;
   ai_rate: Record<string, number>; edu: Record<string, number>; exp: Record<string, number>;
-  cities: Record<string, number>; skills: { name: string; name_en: string; rate: number }[]; samples: Sample[]; transitions: Transition[];
+  cities: Record<string, number>; premium: { n_ai: number; n_other: number; median_ai: number | null; median_other: number | null; pct: number | null }; skills: { name: string; name_en: string; rate: number }[]; samples: Sample[]; transitions: Transition[];
 }
 export interface Data {
   meta: { source: string; sample_rows: number; text_rows_2024_2026: number; note: string };
-  overview: { ai_rate: Record<string, number>; desc_coverage: Record<string, number>; sample_per_year: Record<string, number>; file_gb: Record<string, number> };
+  overview: { ai_rate: Record<string, number>; desc_coverage: Record<string, number>; sample_per_year: Record<string, number>; file_gb: Record<string, number>; premium: { n: number; n_ai: number; median_ai: number; median_other: number; steps: { label: string; pct: number; se: number }[] } };
   actions_en: Record<Level, string>;
   families: Family[];
 }

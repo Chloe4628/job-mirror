@@ -41,6 +41,34 @@
    "2024": 61,
    "2025": 76,
    "2026": 0.4
+  },
+  "premium": {
+   "n": 200945,
+   "n_ai": 2294,
+   "median_ai": 12500,
+   "median_other": 8000,
+   "steps": [
+    {
+     "label": "No controls",
+     "pct": 43.2,
+     "se": 1.0
+    },
+    {
+     "label": "Same role",
+     "pct": 36.2,
+     "se": 1.0
+    },
+    {
+     "label": "Same role and year",
+     "pct": 35.4,
+     "se": 1.0
+    },
+    {
+     "label": "Also same education and experience",
+     "pct": 14.8,
+     "se": 0.9
+    }
+   ]
   }
  },
  "actions": {
@@ -283,7 +311,14 @@
     }
    ],
    "name_en": "Cashier",
-   "blurb_en": "Handles cash, bank deposits and daily ledgers for a company."
+   "blurb_en": "Handles cash, bank deposits and daily ledgers for a company.",
+   "premium": {
+    "n_ai": 1,
+    "n_other": 723,
+    "median_ai": 6500,
+    "median_other": 5500,
+    "pct": null
+   }
   },
   {
    "id": "accountant",
@@ -520,7 +555,14 @@
     }
    ],
    "name_en": "Accountant",
-   "blurb_en": "Keeps the books, closes the month and files taxes."
+   "blurb_en": "Keeps the books, closes the month and files taxes.",
+   "premium": {
+    "n_ai": 8,
+    "n_other": 2886,
+    "median_ai": 10000,
+    "median_other": 6500,
+    "pct": null
+   }
   },
   {
    "id": "cs",
@@ -752,7 +794,14 @@
     }
    ],
    "name_en": "Customer Service Rep",
-   "blurb_en": "Answers customers by phone and chat and resolves their problems."
+   "blurb_en": "Answers customers by phone and chat and resolves their problems.",
+   "premium": {
+    "n_ai": 27,
+    "n_other": 6050,
+    "median_ai": 7500,
+    "median_other": 6500,
+    "pct": 15.4
+   }
   },
   {
    "id": "hr",
@@ -994,7 +1043,14 @@
     }
    ],
    "name_en": "HR & Recruiting Specialist",
-   "blurb_en": "Finds candidates, runs onboarding and keeps payroll records straight."
+   "blurb_en": "Finds candidates, runs onboarding and keeps payroll records straight.",
+   "premium": {
+    "n_ai": 47,
+    "n_other": 8819,
+    "median_ai": 8000,
+    "median_other": 7000,
+    "pct": 14.3
+   }
   },
   {
    "id": "admin",
@@ -1236,7 +1292,14 @@
     }
    ],
    "name_en": "Office Administrator",
-   "blurb_en": "Runs the front desk, supplies, meetings and paperwork."
+   "blurb_en": "Runs the front desk, supplies, meetings and paperwork.",
+   "premium": {
+    "n_ai": 18,
+    "n_other": 5292,
+    "median_ai": 6000,
+    "median_other": 6000,
+    "pct": null
+   }
   },
   {
    "id": "newmedia",
@@ -1483,7 +1546,14 @@
     }
    ],
    "name_en": "Social Media Operator",
-   "blurb_en": "Writes posts, edits short videos and grows brand accounts."
+   "blurb_en": "Writes posts, edits short videos and grows brand accounts.",
+   "premium": {
+    "n_ai": 74,
+    "n_other": 1834,
+    "median_ai": 7500,
+    "median_other": 7500,
+    "pct": 0.0
+   }
   },
   {
    "id": "telesales",
@@ -1703,7 +1773,14 @@
     }
    ],
    "name_en": "Telesales Rep",
-   "blurb_en": "Calls lists of prospects and closes sales by phone."
+   "blurb_en": "Calls lists of prospects and closes sales by phone.",
+   "premium": {
+    "n_ai": 8,
+    "n_other": 1069,
+    "median_ai": 8750,
+    "median_other": 9000,
+    "pct": null
+   }
   },
   {
    "id": "trade",
@@ -1942,7 +2019,14 @@
     }
    ],
    "name_en": "Foreign Trade Rep",
-   "blurb_en": "Wins overseas buyers and moves export orders from quote to shipment."
+   "blurb_en": "Wins overseas buyers and moves export orders from quote to shipment.",
+   "premium": {
+    "n_ai": 18,
+    "n_other": 2082,
+    "median_ai": 10250,
+    "median_other": 8500,
+    "pct": null
+   }
   },
   {
    "id": "dev",
@@ -2182,7 +2266,14 @@
     }
    ],
    "name_en": "Software Developer",
-   "blurb_en": "Builds and maintains web and backend systems."
+   "blurb_en": "Builds and maintains web and backend systems.",
+   "premium": {
+    "n_ai": 202,
+    "n_other": 2449,
+    "median_ai": 15000,
+    "median_other": 14000,
+    "pct": 7.1
+   }
   },
   {
    "id": "designer",
@@ -2420,7 +2511,14 @@
     }
    ],
    "name_en": "Graphic Designer",
-   "blurb_en": "Produces posters, product images and brand visuals."
+   "blurb_en": "Produces posters, product images and brand visuals.",
+   "premium": {
+    "n_ai": 107,
+    "n_other": 2099,
+    "median_ai": 9000,
+    "median_other": 8500,
+    "pct": 5.9
+   }
   },
   {
    "id": "data",
@@ -2646,7 +2744,14 @@
     }
    ],
    "name_en": "Data Analyst",
-   "blurb_en": "Pulls data, builds reports and explains what the numbers mean."
+   "blurb_en": "Pulls data, builds reports and explains what the numbers mean.",
+   "premium": {
+    "n_ai": 16,
+    "n_other": 216,
+    "median_ai": 11500,
+    "median_other": 9500,
+    "pct": null
+   }
   },
   {
    "id": "qc",
@@ -2859,7 +2964,14 @@
     }
    ],
    "name_en": "Quality Inspector",
-   "blurb_en": "Checks materials and finished goods against spec on the factory floor."
+   "blurb_en": "Checks materials and finished goods against spec on the factory floor.",
+   "premium": {
+    "n_ai": 3,
+    "n_other": 3688,
+    "median_ai": 22500,
+    "median_other": 9000,
+    "pct": null
+   }
   }
  ],
  "actions_en": {
