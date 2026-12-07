@@ -3,49 +3,52 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { matchFamily, families } from "@/lib/data";
 
-const EXAMPLES = ["出纳", "客服专员", "新媒体运营", "Java开发", "外贸业务员", "平面设计"];
+const EXAMPLES = ["Cashier", "Customer service", "Social media", "Developer", "Designer"];
 
 export default function Search() {
   const [q, setQ] = useState("");
   const [miss, setMiss] = useState(false);
   const router = useRouter();
-  const hits = matchFamily(q).slice(0, 4);
-  const go = (id: string) => router.push(`/job/${id}/`);
-  const submit = () => {
-    if (hits[0]) go(hits[0].id);
-    else setMiss(true);
-  };
+  const hits = matchFamily(q).slice(0, 3);
+  const go = (id: string) => router.push(`/role/${id}/`);
+  const submit = () => (hits[0] ? go(hits[0].id) : setMiss(true));
   return (
-    <div className="w-full max-w-2xl">
-      <div className="flex gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm focus-within:ring-2 focus-within:ring-brand/30">
+    <div className="w-full max-w-[520px]">
+      <div className="flex items-center border-b border-ink/80 pb-2">
         <input
           value={q}
           onChange={(e) => { setQ(e.target.value); setMiss(false); }}
           onKeyDown={(e) => e.key === "Enter" && submit()}
-          placeholder="输入你的岗位名称，例如 出纳、客服、新媒体运营"
-          className="flex-1 bg-transparent px-3 py-2 text-base outline-none"
+          placeholder="Your job title"
+          className="flex-1 bg-transparent text-[19px] outline-none placeholder:text-faint"
         />
-        <button onClick={submit} className="rounded-xl bg-brand px-5 py-2 font-medium text-white hover:opacity-90">开始体检</button>
+        <button onClick={submit} className="text-[14px] font-medium hover:opacity-60">Look it up →</button>
       </div>
-      {q && hits.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-2 text-sm">
-          <span className="text-slate-500">匹配到岗位族</span>
-          {hits.map((f) => (
-            <button key={f.id} onClick={() => go(f.id)} className="rounded-full bg-brand/10 px-3 py-1 text-brand hover:bg-brand/20">{f.name}</button>
-          ))}
-        </div>
-      )}
-      {miss && (
-        <p className="mt-2 text-sm text-slate-500">暂未收录这个岗位，当前原型覆盖 {families.length} 个岗位族，可以从下方选择最接近的一个。</p>
-      )}
-      {!q && (
-        <div className="mt-3 flex flex-wrap gap-2 text-sm text-slate-500">
-          试试
-          {EXAMPLES.map((e) => (
-            <button key={e} onClick={() => setQ(e)} className="rounded-full border border-slate-200 bg-white px-3 py-0.5 hover:border-brand hover:text-brand">{e}</button>
-          ))}
-        </div>
-      )}
+      <div className="mt-3 min-h-6 text-[13px] text-mute">
+        {q && hits.length > 0 && (
+          <span>
+            Closest match:{" "}
+            {hits.map((f, i) => (
+              <span key={f.id}>
+                {i > 0 && ", "}
+                <button onClick={() => go(f.id)} className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink">{f.name_en}</button>
+              </span>
+            ))}
+          </span>
+        )}
+        {miss && <span>We have not covered that role yet. The {families.length} roles we have are listed below.</span>}
+        {!q && (
+          <span>
+            Try{" "}
+            {EXAMPLES.map((e, i) => (
+              <span key={e}>
+                {i > 0 && " · "}
+                <button onClick={() => setQ(e)} className="hover:text-ink">{e}</button>
+              </span>
+            ))}
+          </span>
+        )}
+      </div>
     </div>
   );
 }

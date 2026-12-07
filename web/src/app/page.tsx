@@ -1,54 +1,116 @@
 import Link from "next/link";
 import Search from "@/components/Search";
-import OverviewCharts from "@/components/OverviewCharts";
 import MixBar from "@/components/MixBar";
-import { data, families } from "@/lib/data";
+import { AiChart, ShareChart } from "@/components/HomeCharts";
+import { data, families, LEVEL, HERO, WINDOW, Level } from "@/lib/data";
 
 export default function Home() {
-  const totalGb = Object.values(data.overview.file_gb).reduce((a, b) => a + b, 0);
   const ai = data.overview.ai_rate;
+  const gb = Math.round(Object.values(data.overview.file_gb).reduce((a, b) => a + b, 0));
+  const cs = families.find((f) => f.id === "cs")!;
+  const rows = [...families].sort((a, b) => b.mix.R - a.mix.R);
   return (
-    <div className="mx-auto max-w-6xl px-5">
-      <section className="flex flex-col items-center py-16 text-center">
-        <span className="rounded-full bg-brand/10 px-3 py-1 text-xs text-brand">基于 2020 至 2026 年真实招聘数据</span>
-        <h1 className="mt-5 text-4xl font-bold tracking-tight md:text-5xl">照一照，你的工作里<br className="md:hidden" />哪些部分正在被 AI 接手</h1>
-        <p className="mt-4 max-w-2xl text-slate-600">
-          职镜把岗位拆成招聘方真正写在 JD 里的任务，逐项判断 AI 的影响，再结合市场需求变化，给出转型方向和行动清单。
-        </p>
-        <div className="mt-8 flex w-full justify-center"><Search /></div>
+    <>
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${HERO})` }} />
+        <div className="absolute inset-0 bg-gradient-to-b from-paper/10 via-paper/0 to-paper" />
+        <div className="relative mx-auto flex min-h-[86vh] max-w-[1120px] flex-col justify-start px-6 pt-[14vh]">
+          <p className="eyebrow">JobMirror</p>
+          <h1 className="serif mt-5 max-w-[820px] text-[52px] leading-[1.02] md:text-[88px]">
+            Which part of your job <em>is still yours?</em>
+          </h1>
+          <p className="mt-6 max-w-[540px] text-[17px] leading-relaxed text-mute">
+            We read {Math.round(data.meta.sample_rows / 1000)},000 job postings from 2020 to 2026, broke each role into the tasks employers
+            actually list, and sorted every task by how much of it software can already do.
+          </p>
+          <div className="mt-10"><Search /></div>
+        </div>
       </section>
 
-      <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {[
-          [`${Math.round(totalGb)} GB`, "原始招聘数据规模"],
-          [`${(data.meta.sample_rows / 10000).toFixed(0)} 万条`, "分层抽样分析"],
-          [`${families.length} 个`, "已建模岗位族"],
-          [`${ai["2024"]}% → ${ai["2026"]}%`, "JD 提及 AI 的比例（2024 → 2026）"],
-        ].map(([v, l]) => (
-          <div key={l} className="card !p-5">
-            <div className="text-2xl font-bold">{v}</div>
-            <div className="mt-1 text-xs text-slate-500">{l}</div>
+      <section className="mx-auto max-w-[1120px] px-6">
+        <div className="grid grid-cols-2 border-y border-line md:grid-cols-4">
+          {[
+            [`${gb} GB`, "of raw postings from one recruiting platform"],
+            [`${Math.round(data.meta.sample_rows / 1000)}k`, "postings sampled evenly across seven years"],
+            [`${families.length}`, "roles modeled, task by task"],
+            [`${ai["2026"]}%`, `of 2026 postings mention AI, up from ${ai["2024"]}% in 2024`],
+          ].map(([v, l], i) => (
+            <div key={l} className={`py-8 pr-6 ${i > 0 ? "md:border-l md:border-line md:pl-6" : ""} ${i % 2 === 1 ? "border-l border-line pl-6 md:pl-6" : ""}`}>
+              <div className="serif text-[44px] leading-none tabular-nums">{v}</div>
+              <div className="mt-3 text-[13px] leading-snug text-mute">{l}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto mt-28 grid max-w-[1120px] gap-16 px-6 md:grid-cols-2">
+        <div>
+          <p className="eyebrow">Signal 1</p>
+          <h2 className="serif mt-3 text-[36px] leading-tight">Employers have started asking for AI.</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-mute">
+            The share of job descriptions that mention AI tools held below 1% for four years, then roughly tripled between 2024 and early 2026.
+          </p>
+          <div className="mt-8"><AiChart /></div>
+        </div>
+        <div>
+          <p className="eyebrow">Signal 2</p>
+          <h2 className="serif mt-3 text-[36px] leading-tight">Some roles are quietly shrinking.</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-mute">
+            Customer service fell to {Math.round(cs.trend["2026"])}% of its 2020 share of postings. Graphic design fell further. Foreign trade grew.
+            Index, 2020 = 100.
+          </p>
+          <div className="mt-8"><ShareChart /></div>
+        </div>
+      </section>
+
+      <section className="relative mt-32">
+        <div className="h-[560px] bg-cover bg-center" style={{ backgroundImage: `url(${WINDOW})` }} />
+        <div className="absolute inset-0 bg-ink/45" />
+        <div className="absolute inset-0 mx-auto flex max-w-[1120px] items-end px-6 pb-16">
+          <p className="serif max-w-[760px] text-[34px] leading-[1.15] text-white md:text-[46px]">
+            We don&apos;t give you a probability. No one can honestly calculate one. You get three colors and the postings behind them.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto mt-24 grid max-w-[1120px] gap-10 px-6 md:grid-cols-3">
+        {(["R", "Y", "G"] as Level[]).map((l) => (
+          <div key={l} className="border-t-2 pt-5" style={{ borderColor: LEVEL[l].color }}>
+            <div className="serif text-[28px]">{LEVEL[l].name}</div>
+            <p className="mt-2 text-[14px] leading-relaxed text-mute">
+              {l === "R" && "Clear rules, digital inputs, digital outputs. Software already handles most of it today."}
+              {l === "Y" && "Software produces a first draft quickly. A person still checks it and makes the call."}
+              {l === "G" && "Depends on being there in person, on trust between people, or on someone being accountable."}
+            </p>
           </div>
         ))}
       </section>
 
-      <section className="mt-10"><OverviewCharts /></section>
-
-      <section className="mt-12 mb-16">
-        <h2 className="text-xl font-semibold">选择一个岗位开始体检</h2>
-        <p className="mt-1 text-sm text-slate-500">色条表示该岗位任务构成中三类任务的占比，按 JD 出现频率加权</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {families.map((f) => (
-            <Link key={f.id} href={`/job/${f.id}/`} className="card group !p-5 transition hover:border-brand hover:shadow-md">
-              <div className="flex items-baseline justify-between">
-                <h3 className="font-semibold group-hover:text-brand">{f.name}</h3>
-                <span className="text-xs text-slate-400">{f.n_text.toLocaleString()} 条 JD</span>
+      <section id="roles" className="mx-auto mt-28 max-w-[1120px] scroll-mt-16 px-6">
+        <div className="flex items-end justify-between">
+          <h2 className="serif text-[44px] leading-none">Twelve roles</h2>
+          <span className="hidden text-[13px] text-mute md:block">Sorted by share of automatable work</span>
+        </div>
+        <div className="mt-8 border-t border-ink">
+          {rows.map((f, i) => (
+            <Link key={f.id} href={`/role/${f.id}/`} className="group grid grid-cols-[32px_1fr_auto] items-center gap-4 border-b border-line py-6 md:grid-cols-[48px_1.1fr_1.4fr_200px_24px] md:gap-8">
+              <span className="text-[12px] tabular-nums text-faint">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <div className="serif text-[26px] leading-tight group-hover:italic">{f.name_en}</div>
+                <div className="mt-1 text-[13px] text-mute md:hidden">{Math.round(f.mix.R)}% automatable</div>
               </div>
-              <div className="mt-4"><MixBar mix={f.mix} /></div>
+              <p className="hidden text-[14px] leading-snug text-mute md:block">{f.blurb_en}</p>
+              <div className="hidden md:block">
+                <MixBar mix={f.mix} />
+                <div className="mt-2 flex justify-between text-[11px] tabular-nums text-mute">
+                  <span>{Math.round(f.mix.R)}% auto</span><span>{f.n_text.toLocaleString()} postings</span>
+                </div>
+              </div>
+              <span className="text-mute transition group-hover:translate-x-1 group-hover:text-ink">→</span>
             </Link>
           ))}
         </div>
       </section>
-    </div>
+    </>
   );
 }
