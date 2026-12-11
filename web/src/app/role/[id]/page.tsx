@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import RoleReport from "@/components/RoleReport";
-import { byId, families } from "@/lib/data";
+import { byId, roles } from "@/lib/data";
 
 export function generateStaticParams() {
-  return families.map((f) => ({ id: f.id }));
+  return roles.map((f) => ({ id: f.id }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {

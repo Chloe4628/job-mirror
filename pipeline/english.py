@@ -131,14 +131,15 @@ ACTIONS = {
  'G': 'Lean in. This is where you are hard to replace, so collect proof of it.',
 }
 
-p = sys.argv[1]
-d = json.load(open(p, encoding='utf-8'))
-for f in d['families']:
-    f['name_en'], f['blurb_en'] = FAM[f['id']]
-    for t, (n, w) in zip(f['tasks'], TASKS[f['id']]):
-        t['name_en'], t['why_en'] = n, w
-    for s in f['skills']:
-        s['name_en'] = SKILL.get(s['name'], s['name'])
-d['actions_en'] = ACTIONS
-json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('ok')
+if __name__ == "__main__":
+  p = sys.argv[1]
+  d = json.load(open(p, encoding='utf-8'))
+  for f in d['families']:
+      f['name_en'], f['blurb_en'] = FAM[f['id']]
+      for t, (n, w) in zip(f['tasks'], TASKS[f['id']]):
+          t['name_en'], t['why_en'] = n, w
+      for s in f['skills']:
+          s['name_en'] = SKILL.get(s['name'], s['name'])
+  d['actions_en'] = ACTIONS
+  json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+  print('ok')
