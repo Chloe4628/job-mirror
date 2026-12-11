@@ -7,11 +7,11 @@ import { overview, byId, keys } from "@/lib/data";
 
 type S = "growth" | "premium" | "now";
 const GROUP_COLOR: Record<string, string> = {
-  AI: "#c4553a", Programming: "#3f5f7f", Data: "#5b84a8", "Office & tools": "#8e8e93", Finance: "#7a6a53", Design: "#a0627a",
-  Marketing: "#c99a3b", "Soft skills": "#b8b2a5", Operations: "#4c7a64", Languages: "#6f8f5f", People: "#d0a46a",
-  Education: "#9a8c6e", Engineering: "#2f4a3c", Management: "#5c5c60", Sales: "#d27a5f",
+  AI: "#ff7a66", Programming: "#58b8ff", Data: "#8fd3ff", "Office & tools": "#7b8a9c", Finance: "#9aa7ff", Design: "#e58fd0",
+  Marketing: "#f2c14e", "Soft skills": "#6b7a8c", Operations: "#4fd1b0", Languages: "#9ad17a", People: "#f5d27a",
+  Education: "#c9b27a", Engineering: "#2fae8e", Management: "#8a96a8", Sales: "#ff9e8a",
 };
-const color = (g: string) => GROUP_COLOR[g] ?? "#a1a1a6";
+const color = (g: string) => GROUP_COLOR[g] ?? "#5d6b7c";
 
 export default function Skills() {
   const groups = ["All", ...Array.from(new Set(overview.skills.map((s) => s.group)))];
@@ -28,10 +28,10 @@ export default function Skills() {
     yAxis: { type: "value", name: "Pay premium within the same role", nameLocation: "middle", nameGap: 40, ...axis, axisLine: { show: false }, axisLabel: { ...axis.axisLabel, formatter: "{value}%" } },
     series: [{
       type: "scatter",
-      data: pts.map((s) => ({ id: s.id, name: s.name, n: s.n, value: [s.growth, s.premium], itemStyle: { color: color(s.group), opacity: s.id === pick ? 1 : 0.75, borderColor: s.id === pick ? "#1d1d1f" : "#fbfaf7", borderWidth: s.id === pick ? 2 : 1 } })),
+      data: pts.map((s) => ({ id: s.id, name: s.name, n: s.n, value: [s.growth, s.premium], itemStyle: { color: color(s.group), opacity: s.id === pick ? 1 : 0.75, borderColor: s.id === pick ? "#e8eef5" : "#0a0e13", borderWidth: s.id === pick ? 2 : 1 } })),
       symbolSize: (_: number[], p: { data: { n: number } }) => 6 + Math.sqrt(p.data.n) / 12,
-      label: { show: true, position: "right", fontSize: 10, color: "#6e6e73", formatter: (p: { data: { n: number; name: string; id: string } }) => (p.data.n > 6000 || p.data.id === pick || pts.length < 25 ? p.data.name : "") },
-      markLine: { silent: true, symbol: "none", lineStyle: { color: "#d6d2c8", type: "dashed" }, label: { show: false }, data: [{ xAxis: 1 }, { yAxis: 0 }] },
+      label: { show: true, position: "right", fontSize: 10, color: "#93a1b3", formatter: (p: { data: { n: number; name: string; id: string } }) => (p.data.n > 6000 || p.data.id === pick || pts.length < 25 ? p.data.name : "") },
+      markLine: { silent: true, symbol: "none", lineStyle: { color: "#2a3646", type: "dashed" }, label: { show: false }, data: [{ xAxis: 1 }, { yAxis: 0 }] },
     }],
   }), [pts, pick]);
   const rows = [...list].sort((a, b) => (sort === "growth" ? (b.growth ?? 0) - (a.growth ?? 0) : sort === "premium" ? (b.premium ?? -99) - (a.premium ?? -99) : (b.rate["2026"] ?? 0) - (a.rate["2026"] ?? 0)));

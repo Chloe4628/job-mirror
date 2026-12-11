@@ -12,13 +12,15 @@ const XS: Record<X, { label: string; axis: string; fmt: (v: number) => string }>
   growth: { label: "Demand change", axis: "Change in share of postings, 2023 to 2025", fmt: (v) => `${v > 0 ? "+" : ""}${Math.round(v)}%` },
 };
 
+const LABEL_POS: Record<string, string> = { qc: "top", newmedia: "left", accountant: "left" };
+
 export default function RoleMap() {
   const [x, setX] = useState<X>("auto");
   const router = useRouter();
   const R = overview.roles;
   const opt = useMemo(() => ({
     grid: { left: 64, right: 24, top: 56, bottom: 56 },
-    legend: { top: 0, left: 0, icon: "circle", itemWidth: 8, itemHeight: 8, textStyle: { fontSize: 11, color: "#6e6e73" } },
+    legend: { top: 0, left: 0, icon: "circle", itemWidth: 8, itemHeight: 8, textStyle: { fontSize: 11, color: "#93a1b3" } },
     tooltip: {
       ...tip, formatter: (p: { data: { value: number[]; name: string; n: number } }) =>
         `<b>${p.data.name}</b><br/>Median pay ¥${p.data.value[1].toLocaleString()}<br/>${XS[x].label}: ${XS[x].fmt(p.data.value[0])}<br/>${p.data.n.toLocaleString()} postings since 2024`,
@@ -27,10 +29,10 @@ export default function RoleMap() {
     yAxis: { type: "value", name: "Median monthly pay", nameLocation: "middle", nameGap: 48, scale: true, ...axis, axisLine: { show: false }, axisLabel: { ...axis.axisLabel, formatter: (v: number) => `¥${v / 1000}k` } },
     series: CATEGORY_ORDER.map((c) => ({
       name: c, type: "scatter",
-      data: R.filter((r) => r.category === c).map((r) => ({ id: r.id, name: r.name_en, n: r.n, value: [x === "auto" ? r.auto : x === "ai" ? r.ai : r.growth ?? 0, r.median] })),
+      data: R.filter((r) => r.category === c).map((r) => ({ id: r.id, name: r.name_en, n: r.n, label: { position: LABEL_POS[r.id] ?? "right" }, value: [x === "auto" ? r.auto : x === "ai" ? r.ai : r.growth ?? 0, r.median] })),
       symbolSize: (_: number[], p: { data: { n: number } }) => 8 + Math.sqrt(p.data.n) / 4.5,
-      itemStyle: { color: CAT_COLOR[c], opacity: 0.85, borderColor: "#fbfaf7", borderWidth: 1 },
-      label: { show: true, position: "right", formatter: "{b}", fontSize: 11, color: "#1d1d1f" },
+      itemStyle: { color: CAT_COLOR[c], opacity: 0.85, borderColor: "#0a0e13", borderWidth: 1 },
+      label: { show: true, position: "right", formatter: "{b}", fontSize: 11, color: "#e8eef5" },
       emphasis: { scale: 1.1, label: { fontWeight: 600 } }, cursor: "pointer",
       labelLayout: { moveOverlap: "shiftY" },
     })),

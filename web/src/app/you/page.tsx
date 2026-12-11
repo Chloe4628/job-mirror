@@ -1,3 +1,4 @@
+import { PHOTO } from "@/lib/data";
 import { PageHead, ToolCard } from "@/components/ui";
 import RoleList from "@/components/RoleList";
 import Search from "@/components/Search";
@@ -7,7 +8,7 @@ export const metadata = { title: "For you · JobMirror" };
 export default function You() {
   return (
     <>
-      <PageHead eyebrow="For you" title="Your job, measured against the market." intro="Start with your role report, then check what you should be paid and which other roles fit what you already know." />
+      <PageHead photo={PHOTO.you} eyebrow="For you" title="Your job, measured against the market." intro="Start with your role report, then check what you should be paid and which other roles fit what you already know." />
       <div className="mx-auto mt-10 max-w-[1120px] px-6"><Search /></div>
       <div className="mx-auto mt-12 max-w-[1120px] px-6">
         <div className="grid gap-px border-y border-ink bg-line md:grid-cols-2">

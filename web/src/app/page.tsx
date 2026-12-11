@@ -2,7 +2,7 @@ import Search from "@/components/Search";
 import RoleList from "@/components/RoleList";
 import { ToolCard } from "@/components/ui";
 import { AiChart, PremiumChart } from "@/components/HomeCharts";
-import { overview, roles, LEVEL, HERO, WINDOW, Level } from "@/lib/data";
+import { overview, roles, LEVEL, PHOTO, Level } from "@/lib/data";
 
 export default function Home() {
   const ai = overview.ai_rate;
@@ -10,7 +10,8 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden">
-        <div className="absolute inset-y-0 right-[-18%] w-[118%] bg-cover bg-[position:62%_center] md:right-[-30%] md:w-[130%]" style={{ backgroundImage: `url(${HERO})` }} />
+        <div className="photo absolute inset-0 bg-[position:60%_center]" style={{ backgroundImage: `url(${PHOTO.hero})` }} />
+        <div className="tint absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-r from-paper via-paper/85 to-paper/0 md:via-paper/70" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-paper" />
         <div className="relative mx-auto flex min-h-[86vh] max-w-[1120px] flex-col justify-start px-6 pt-[14vh]">
@@ -74,10 +75,11 @@ export default function Home() {
       </section>
 
       <section className="relative mt-32">
-        <div className="h-[560px] bg-cover bg-center" style={{ backgroundImage: `url(${WINDOW})` }} />
-        <div className="absolute inset-0 bg-ink/45" />
+        <div className="photo h-[560px]" style={{ backgroundImage: `url(${PHOTO.band})` }} />
+        <div className="tint absolute inset-0" />
+        <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/30 to-paper/60" />
         <div className="absolute inset-0 mx-auto flex max-w-[1120px] items-end px-6 pb-16">
-          <p className="serif max-w-[760px] text-[34px] leading-[1.15] text-white md:text-[46px]">
+          <p className="serif max-w-[760px] text-[34px] leading-[1.1] md:text-[46px]">
             Three colors for every task, graded on what the work actually involves.
           </p>
         </div>

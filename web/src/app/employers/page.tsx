@@ -1,14 +1,14 @@
+import { LEVEL, PHOTO, grouped, yuan } from "@/lib/data";
 import Link from "next/link";
 import MixBar from "@/components/MixBar";
 import { PageHead, ToolCard } from "@/components/ui";
-import { grouped, LEVEL, yuan } from "@/lib/data";
 
 export const metadata = { title: "For employers · JobMirror" };
 
 export default function Employers() {
   return (
     <>
-      <PageHead eyebrow="For employers" title="Where to automate, and where to retrain." intro="Two tools for HR and team leads, and one table that puts all twenty roles side by side." />
+      <PageHead photo={PHOTO.employers} eyebrow="For employers" title="Where to automate, and where to retrain." intro="Two tools for HR and team leads, and one table that puts all twenty roles side by side." />
       <div className="mx-auto mt-12 max-w-[1120px] px-6">
         <div className="grid gap-px border-y border-ink bg-line md:grid-cols-2">
           <ToolCard href="/employers/benchmark/" n="01" title="Job ad benchmark" text="Paste a job description and your offer. See how pay, requirements, benefits and skills compare with competing postings." />

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource-variable/inter-tight";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,9 +15,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className="min-h-screen flex flex-col">
-        <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/80 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/75 backdrop-blur-md">
           <div className="mx-auto flex h-12 max-w-[1120px] items-center justify-between px-6 text-[13px]">
-            <Link href="/" className="serif text-[22px] leading-none tracking-tight">JobMirror</Link>
+            <Link href="/" className="serif text-[19px] leading-none">Job<span className="text-accent">Mirror</span></Link>
             <nav className="flex gap-5 text-mute md:gap-7">
               <Link href="/explore/" className="hover:text-ink">Explore</Link>
               <Link href="/you/" className="hover:text-ink">For you</Link>

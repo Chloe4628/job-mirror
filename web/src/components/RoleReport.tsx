@@ -5,7 +5,7 @@ import Link from "next/link";
 import Chart, { axis, tip } from "./Chart";
 import MixBar from "./MixBar";
 import { Bars, Head } from "./ui";
-import { Role, LEVEL, Level, byId, overview, keys, yuan, LIGHT } from "@/lib/data";
+import { Role, LEVEL, Level, byId, overview, keys, yuan, CAT_PHOTO } from "@/lib/data";
 
 const ACTIONS: Record<Level, string> = {
   R: "Hand it off. Learn the tool that does it and spend the hours you save elsewhere.",
@@ -59,8 +59,9 @@ export default function RoleReport({ f }: { f: Role }) {
 
   return (
     <article>
-      <div className="relative h-[260px] overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center grayscale-[30%]" style={{ backgroundImage: `url(${LIGHT})` }} />
+      <div className="relative h-[340px] overflow-hidden">
+        <div className="photo absolute inset-0" style={{ backgroundImage: `url(${CAT_PHOTO[f.category]})` }} />
+        <div className="tint absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-paper" />
       </div>
 
@@ -165,8 +166,8 @@ export default function RoleReport({ f }: { f: Role }) {
                 xAxis: { type: "category", data: ty, ...axis, splitLine: { show: false } },
                 yAxis: [{ type: "value", ...axis, axisLine: { show: false } }, { type: "value", ...axis, axisLine: { show: false }, splitLine: { show: false }, axisLabel: { ...axis.axisLabel, formatter: (v: number) => `¥${v / 1000}k` } }],
                 series: [
-                  { name: "Median pay (CNY / month)", type: "bar", yAxisIndex: 1, barWidth: 10, data: ty.map((y) => f.pay[y]), itemStyle: { color: "#e3e0d8" } },
-                  { name: "Postings per 1,000", type: "line", symbol: "circle", symbolSize: 5, data: ty.map((y) => f.share[y]), lineStyle: { color: "#1d1d1f", width: 1.6 }, itemStyle: { color: "#1d1d1f" } },
+                  { name: "Median pay (CNY / month)", type: "bar", yAxisIndex: 1, barWidth: 10, data: ty.map((y) => f.pay[y]), itemStyle: { color: "#2c3c4f" } },
+                  { name: "Postings per 1,000", type: "line", symbol: "circle", symbolSize: 5, data: ty.map((y) => f.share[y]), lineStyle: { color: "#e8eef5", width: 1.6 }, itemStyle: { color: "#e8eef5" } },
                 ],
               }} />
             </div>
@@ -178,8 +179,8 @@ export default function RoleReport({ f }: { f: Role }) {
                 xAxis: { type: "category", data: aiY, boundaryGap: false, ...axis, splitLine: { show: false } },
                 yAxis: { type: "value", ...axis, axisLine: { show: false }, axisLabel: { ...axis.axisLabel, formatter: "{value}%" } },
                 series: [
-                  { name: f.name_en, type: "line", symbol: "circle", symbolSize: 5, data: aiY.map((y) => f.ai_rate[y]), lineStyle: { color: "#c4553a", width: 1.8 }, itemStyle: { color: "#c4553a" } },
-                  { name: "All roles", type: "line", symbol: "none", data: aiY.map((y) => overview.ai_rate[y] ?? null), lineStyle: { color: "#a1a1a6", type: "dashed", width: 1.2 } },
+                  { name: f.name_en, type: "line", symbol: "circle", symbolSize: 5, data: aiY.map((y) => f.ai_rate[y]), lineStyle: { color: "#ff7a66", width: 1.8 }, itemStyle: { color: "#ff7a66" } },
+                  { name: "All roles", type: "line", symbol: "none", data: aiY.map((y) => overview.ai_rate[y] ?? null), lineStyle: { color: "#5d6b7c", type: "dashed", width: 1.2 } },
                 ],
               }} />
             </div>
@@ -261,7 +262,7 @@ export default function RoleReport({ f }: { f: Role }) {
               return (
                 <Link key={c.to} href={`/role/${c.to}/`} className="group bg-paper p-6 hover:bg-sand">
                   <div className="text-[12px] text-mute">{i === 0 ? "Best fit" : `Option ${i + 1}`}{c.safer_by < 3 && (c.pay ?? 0) > (f.pay["2025"] ?? 0) ? " · pays more" : ""}</div>
-                  <div className="serif mt-2 text-[30px] leading-tight group-hover:italic">{t.name_en}</div>
+                  <div className="serif mt-2 text-[30px] leading-tight group-hover:text-accent">{t.name_en}</div>
                   <dl className="mt-5 space-y-2 text-[13px]">
                     <div className="flex justify-between"><dt className="text-mute">Skill overlap</dt><dd className="tabular-nums">{Math.round(c.similarity)}%</dd></div>
                     <div className="flex justify-between"><dt className="text-mute">Automatable work</dt><dd className="tabular-nums">{c.safer_by >= 0 ? "−" : "+"}{Math.abs(Math.round(c.safer_by))} pts</dd></div>

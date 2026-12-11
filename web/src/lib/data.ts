@@ -57,14 +57,14 @@ export const CATEGORY_NOTE: Record<string, string> = {
 export const grouped = () => CATEGORY_ORDER.map((c) => ({ category: c, roles: roles.filter((r) => r.category === c) })).filter((g) => g.roles.length);
 
 export const LEVEL = {
-  R: { name: "Automatable", short: "Auto", color: "#c4553a" },
-  Y: { name: "Assisted", short: "Assist", color: "#c99a3b" },
-  G: { name: "Human-led", short: "Human", color: "#4c7a64" },
+  R: { name: "Automatable", short: "Auto", color: "#ff7a66" },
+  Y: { name: "Assisted", short: "Assist", color: "#f2c14e" },
+  G: { name: "Human-led", short: "Human", color: "#4fd1b0" },
 } as const;
 
 export const CAT_COLOR: Record<string, string> = {
-  Finance: "#7a6a53", "Sales & service": "#c4553a", "People & admin": "#c99a3b", "Marketing & design": "#a0627a",
-  "Tech & data": "#3f5f7f", Operations: "#4c7a64", Education: "#8e8e93",
+  Finance: "#9aa7ff", "Sales & service": "#ff7a66", "People & admin": "#f2c14e", "Marketing & design": "#e58fd0",
+  "Tech & data": "#58b8ff", Operations: "#4fd1b0", Education: "#7b8a9c",
 };
 
 export const yuan = (v: number | null | undefined) => (v == null ? "n/a" : `¥${Math.round(v).toLocaleString()}`);
@@ -112,6 +112,30 @@ export function predictPay(p: { role: string; city: string; edu: string; exp: st
   return { mid: r(logp), lo: r(logp + b[0]), hi: r(logp + b[1]), n: model.counts[`${p.role || "other"}|${p.city}`] ?? 0 };
 }
 
-export const HERO = "https://images.unsplash.com/photo-1449247709967-d4461a6a6103?auto=format&fit=crop&w=2400&q=80";
-export const WINDOW = "https://images.unsplash.com/photo-1562664348-79d75d711cb4?auto=format&fit=crop&w=2000&q=80";
-export const LIGHT = "https://images.unsplash.com/photo-1528398973228-8335c2bc0482?auto=format&fit=crop&w=2000&q=80";
+// Unsplash photos (free to use under the Unsplash License).
+const U = (id: string, w = 2000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+export const PHOTO = {
+  hero: U("1477959858617-67f85cf4f1df", 2400),
+  band: U("1514565131-fce0801e5785"),
+  explore: U("1451187580459-43490279c0fa"),
+  you: U("1498050108023-c5249f4df085"),
+  employers: U("1486406146926-c627a92ad1ab"),
+  method: U("1518770660439-4636190af475"),
+  pulse: U("1480714378408-67cf0d13bc1b"),
+  roles: U("1497366216548-37526070297c"),
+  skills: U("1555066931-4365d14bab8c"),
+  cities: U("1545893835-abaa50cbe628"),
+  pay: U("1460925895917-afdab827c52f"),
+  match: U("1521737604893-d14cc237f11d"),
+  benchmark: U("1542744173-8e7e53415bb0"),
+  team: U("1522071820081-009f0129c71c"),
+};
+export const CAT_PHOTO: Record<string, string> = {
+  Finance: U("1554224155-6726b3ff858f"),
+  "Sales & service": U("1556761175-5973dc0f32e7"),
+  "People & admin": U("1521737604893-d14cc237f11d"),
+  "Marketing & design": U("1561070791-2526d30994b5"),
+  "Tech & data": U("1555066931-4365d14bab8c"),
+  Operations: U("1553413077-190dd305871c"),
+  Education: U("1503676260728-1c00da094a0b"),
+};
