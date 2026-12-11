@@ -27,14 +27,14 @@ export default function Team() {
   const value = calc.reduce((a, x) => a + x.value, 0);
   const opt = useMemo(() => ({
     grid: { left: 140, right: 40, top: 32, bottom: 8 },
-    legend: { top: 0, left: 140, icon: "rect", itemWidth: 10, itemHeight: 8, textStyle: { fontSize: 11, color: "#6e6e73" } },
+    legend: { top: 0, left: 140, icon: "rect", itemWidth: 10, itemHeight: 8, textStyle: { fontSize: 11, color: "#93a1b3" } },
     tooltip: { trigger: "axis", ...tip, valueFormatter: (v: number) => `${v.toFixed(1)} FTE` },
     xAxis: { type: "value", ...axis, axisLabel: { ...axis.axisLabel, formatter: "{value}" } },
-    yAxis: { type: "category", inverse: true, data: calc.map((x) => x.r.name_en), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: "#1d1d1f", fontSize: 12 } },
+    yAxis: { type: "category", inverse: true, data: calc.map((x) => x.r.name_en), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: "#e8eef5", fontSize: 12 } },
     series: [
       { name: "Freed from automatable work", type: "bar", stack: "a", barWidth: 14, data: calc.map((x) => +x.fromR.toFixed(2)), itemStyle: { color: LEVEL.R.color } },
       { name: "Freed from assisted work", type: "bar", stack: "a", data: calc.map((x) => +x.fromY.toFixed(2)), itemStyle: { color: LEVEL.Y.color } },
-      { name: "Still needed", type: "bar", stack: "a", data: calc.map((x) => +(x.n - x.freed).toFixed(2)), itemStyle: { color: "#e3e0d8" } },
+      { name: "Still needed", type: "bar", stack: "a", data: calc.map((x) => +(x.n - x.freed).toFixed(2)), itemStyle: { color: "#2c3c4f" } },
     ],
   }), [calc]);
   const used = new Set(rows.map((r) => r.role));

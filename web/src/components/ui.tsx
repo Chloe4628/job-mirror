@@ -1,13 +1,23 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export function PageHead({ eyebrow, title, intro, back }: { eyebrow: string; title: ReactNode; intro?: ReactNode; back?: [string, string] }) {
+export function PageHead({ eyebrow, title, intro, back, photo }: { eyebrow: string; title: ReactNode; intro?: ReactNode; back?: [string, string]; photo?: string }) {
   return (
-    <div className="mx-auto max-w-[1120px] px-6 pt-16 md:pt-20">
-      {back && <Link href={back[0]} className="text-[13px] text-mute hover:text-ink">← {back[1]}</Link>}
-      <p className={`eyebrow ${back ? "mt-8" : ""}`}>{eyebrow}</p>
-      <h1 className="serif mt-3 max-w-[860px] text-[52px] leading-[1.02] md:text-[76px]">{title}</h1>
-      {intro && <p className="mt-5 max-w-[600px] text-[16px] leading-relaxed text-mute">{intro}</p>}
+    <div className="relative overflow-hidden">
+      {photo && (
+        <>
+          <div className="photo absolute inset-y-0 right-0 w-full md:w-[62%]" style={{ backgroundImage: `url(${photo})` }} />
+          <div className="tint absolute inset-y-0 right-0 w-full md:w-[62%]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-paper via-paper/90 to-paper/10 md:via-paper/70" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-paper" />
+        </>
+      )}
+      <div className={`relative mx-auto max-w-[1120px] px-6 pt-16 md:pt-20 ${photo ? "pb-16 md:pb-24" : ""}`}>
+        {back && <Link href={back[0]} className="text-[13px] text-mute hover:text-ink">← {back[1]}</Link>}
+        <p className={`eyebrow ${back ? "mt-8" : ""}`}>{eyebrow}</p>
+        <h1 className="serif mt-4 max-w-[860px] text-[48px] leading-[1.0] md:text-[72px]">{title}</h1>
+        {intro && <p className="mt-6 max-w-[600px] text-[16px] leading-relaxed text-mute">{intro}</p>}
+      </div>
     </div>
   );
 }
@@ -45,7 +55,7 @@ export function ToolCard({ href, n, title, text, tag }: { href: string; n: strin
   return (
     <Link href={href} className="group flex flex-col bg-paper p-7 transition hover:bg-sand">
       <div className="flex justify-between text-[12px] text-mute"><span className="tabular-nums">{n}</span>{tag && <span>{tag}</span>}</div>
-      <div className="serif mt-8 text-[32px] leading-[1.05] group-hover:italic">{title}</div>
+      <div className="serif mt-8 text-[32px] leading-[1.05] group-hover:text-accent">{title}</div>
       <p className="mt-3 flex-1 text-[14px] leading-relaxed text-mute">{text}</p>
       <span className="mt-6 text-[13px] text-ink">Open <span className="inline-block transition group-hover:translate-x-1">→</span></span>
     </Link>
@@ -71,5 +81,5 @@ export function Field({ label, children }: { label: string; children: ReactNode 
   );
 }
 
-export const selectCls = "w-full appearance-none border-b border-ink/70 bg-transparent py-2 pr-6 text-[16px] outline-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%226%22><path d=%22M0 0l5 6 5-6z%22 fill=%22%236e6e73%22/></svg>')] bg-no-repeat bg-[position:right_4px_center]";
+export const selectCls = "w-full appearance-none border-b border-ink/70 bg-transparent py-2 pr-6 text-[16px] outline-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%226%22><path d=%22M0 0l5 6 5-6z%22 fill=%22%2393a1b3%22/></svg>')] bg-no-repeat bg-[position:right_4px_center]";
 export const inputCls = "w-full border-b border-ink/70 bg-transparent py-2 text-[16px] outline-none placeholder:text-faint";

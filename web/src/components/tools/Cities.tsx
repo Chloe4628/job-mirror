@@ -7,9 +7,9 @@ import { overview, byId, City } from "@/lib/data";
 
 type M = "median" | "ai" | "bach";
 const MS: Record<M, { label: string; fmt: (v: number) => string; lo: string; hi: string }> = {
-  median: { label: "Median pay", fmt: (v) => `¥${v.toLocaleString()}`, lo: "#ece6d8", hi: "#3f5f7f" },
-  ai: { label: "AI mentions", fmt: (v) => `${v}%`, lo: "#f1e4d6", hi: "#c4553a" },
-  bach: { label: "Degree asked", fmt: (v) => `${v}%`, lo: "#ece6d8", hi: "#4c7a64" },
+  median: { label: "Median pay", fmt: (v) => `¥${v.toLocaleString()}`, lo: "#1c2a38", hi: "#58b8ff" },
+  ai: { label: "AI mentions", fmt: (v) => `${v}%`, lo: "#1c2a38", hi: "#ff7a66" },
+  bach: { label: "Degree asked", fmt: (v) => `${v}%`, lo: "#1c2a38", hi: "#4fd1b0" },
 };
 
 export default function Cities() {
@@ -25,10 +25,10 @@ export default function Cities() {
     visualMap: { show: false, dimension: 2, min: Math.min(...vals), max: Math.max(...vals), inRange: { color: [MS[m].lo, MS[m].hi] } },
     series: [{
       type: "scatter",
-      data: C.map((c, i) => ({ id: c.id, c, value: [c.lon, c.lat, c[m]], label: { show: i < 16 || c.id === sel }, itemStyle: { borderColor: c.id === sel ? "#1d1d1f" : "rgba(29,29,31,0.25)", borderWidth: c.id === sel ? 2 : 0.6 } })),
+      data: C.map((c, i) => ({ id: c.id, c, value: [c.lon, c.lat, c[m]], label: { show: i < 16 || c.id === sel }, itemStyle: { borderColor: c.id === sel ? "#e8eef5" : "rgba(232,238,245,0.25)", borderWidth: c.id === sel ? 2 : 0.6 } })),
       symbolSize: (v: number[], p: { data: { c: City } }) => 5 + Math.sqrt(p.data.c.n) / 4.2,
       labelLayout: { hideOverlap: true },
-      label: { position: "right", fontSize: 11, color: "#1d1d1f", formatter: (p: { data: { c: City } }) => p.data.c.en },
+      label: { position: "right", fontSize: 11, color: "#e8eef5", formatter: (p: { data: { c: City } }) => p.data.c.en },
       emphasis: { scale: 1.08 }, cursor: "pointer",
     }],
   }), [C, m, vals, sel]);

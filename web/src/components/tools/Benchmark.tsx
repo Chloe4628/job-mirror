@@ -90,7 +90,7 @@ export default function Benchmark() {
 
         <div className="md:border-l md:border-line md:pl-12">
           <div className="eyebrow">Pay</div>
-          <div className="serif mt-2 text-[44px] leading-none" style={{ color: zone[1] === "auto" ? "#c4553a" : zone[1] === "human" ? "#4c7a64" : undefined }}>{zone[0]}</div>
+          <div className="serif mt-2 text-[44px] leading-none" style={{ color: zone[1] === "auto" ? "#ff7a66" : zone[1] === "human" ? "#4fd1b0" : undefined }}>{zone[0]}</div>
           <p className="mt-3 text-[14px] leading-relaxed text-mute">{zone[2]} Market middle half for {role.name_en} in {L.city.find((c) => c.id === p.city)?.en}: ¥{m.lo.toLocaleString()} to ¥{m.hi.toLocaleString()}.</p>
           <div className="relative mt-6 h-16 text-[11px] tabular-nums text-mute">
             <div className="absolute top-3 h-[2px] w-full bg-line" />

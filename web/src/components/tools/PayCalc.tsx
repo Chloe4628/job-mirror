@@ -20,9 +20,9 @@ export default function PayCalc() {
   const opt = useMemo(() => ({
     grid: { left: 90, right: 56, top: 4, bottom: 4 },
     xAxis: { type: "value", show: false },
-    yAxis: { type: "category", inverse: true, data: top.map((c) => c.en), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: "#1d1d1f", fontSize: 12 } },
+    yAxis: { type: "category", inverse: true, data: top.map((c) => c.en), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: "#e8eef5", fontSize: 12 } },
     tooltip: { ...tip, valueFormatter: (v: number) => `¥${v.toLocaleString()}` },
-    series: [{ type: "bar", barWidth: 12, data: top.map((c) => ({ value: c.v, itemStyle: { color: c.id === p.city ? "#1d1d1f" : "#cfcabe" } })), label: { show: true, position: "right", fontSize: 11, color: "#1d1d1f", formatter: (x: { value: number }) => `¥${(x.value / 1000).toFixed(1)}k` } }],
+    series: [{ type: "bar", barWidth: 12, data: top.map((c) => ({ value: c.v, itemStyle: { color: c.id === p.city ? "#e8eef5" : "#2c3c4f" } })), label: { show: true, position: "right", fontSize: 11, color: "#e8eef5", formatter: (x: { value: number }) => `¥${(x.value / 1000).toFixed(1)}k` } }],
   }), [top, p.city]);
   const role = byId(p.role);
   const lo = r.lo * 0.85, hi = r.hi * 1.15, pos = (v: number) => `${((v - lo) / (hi - lo)) * 100}%`;

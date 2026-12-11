@@ -1,4 +1,4 @@
-import { overview, model, roles, LIGHT } from "@/lib/data";
+import { overview, model, roles, PHOTO } from "@/lib/data";
 
 export const metadata = { title: "Method · JobMirror" };
 
@@ -16,7 +16,7 @@ export default function Method() {
   const cov = overview.desc_coverage;
   return (
     <div>
-      <div className="h-[300px] bg-cover bg-center" style={{ backgroundImage: `url(${LIGHT})` }} />
+      <div className="relative h-[320px]"><div className="photo absolute inset-0" style={{ backgroundImage: `url(${PHOTO.method})` }} /><div className="tint absolute inset-0" /><div className="absolute inset-0 bg-gradient-to-b from-transparent to-paper" /></div>
       <div className="mx-auto max-w-[760px] px-6 pt-16">
         <p className="eyebrow">Method</p>
         <h1 className="serif mt-3 text-[56px] leading-[1.02] md:text-[72px]">How we got the numbers.</h1>

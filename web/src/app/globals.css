@@ -1,40 +1,54 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #fbfaf7;
-  --color-sand: #f2efe8;
-  --color-ink: #1d1d1f;
-  --color-mute: #6e6e73;
-  --color-faint: #a1a1a6;
-  --color-line: #e3e0d8;
-  --color-auto: #c4553a;
-  --color-assist: #c99a3b;
-  --color-human: #4c7a64;
-  --font-serif: "Instrument Serif", "Times New Roman", serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Tight Variable", "Helvetica Neue", Arial, sans-serif;
+  --color-paper: #0a0e13;
+  --color-sand: #111821;
+  --color-ink: #e8eef5;
+  --color-mute: #93a1b3;
+  --color-faint: #5d6b7c;
+  --color-line: #223040;
+  --color-accent: #7cc4ff;
+  --color-auto: #ff7a66;
+  --color-assist: #f2c14e;
+  --color-human: #4fd1b0;
+  --font-serif: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 }
 
-html { background: #fbfaf7; }
+html { background: #0a0e13; color-scheme: dark; }
 body {
-  background: #fbfaf7;
-  color: #1d1d1f;
+  background: #0a0e13;
+  color: #e8eef5;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  letter-spacing: -0.003em;
 }
 
-.serif { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
-.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6e6e73; }
-.rule { border-top: 1px solid #e3e0d8; }
+/* Display face. Kept the .serif class name so existing markup picks it up. */
+.serif { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.035em; font-stretch: 92%; }
+.serif em { font-style: normal; color: #7cc4ff; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #93a1b3; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.rule { border-top: 1px solid #223040; }
+
+/* Photos: cooled down and darkened so they sit inside the palette. */
+.photo { background-color: #111821; background-size: cover; background-position: center; filter: saturate(0.55) brightness(0.62) contrast(1.05); }
+.tint { background: linear-gradient(180deg, rgba(20, 60, 110, 0.25), rgba(10, 14, 19, 0.2)); mix-blend-mode: multiply; }
+
+select option, select optgroup { background: #111821; color: #e8eef5; }
+input[type="number"] { color-scheme: dark; }
 
 input[type="range"] {
-  -webkit-appearance: none; appearance: none; width: 100%; height: 2px; background: #e3e0d8; outline: none;
+  -webkit-appearance: none; appearance: none; width: 100%; height: 2px; background: #223040; outline: none;
 }
 input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #1d1d1f; cursor: pointer;
+  -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #7cc4ff; cursor: pointer;
 }
-input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #1d1d1f; cursor: pointer; }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #7cc4ff; cursor: pointer; }
 
-::selection { background: #1d1d1f; color: #fbfaf7; }
+::selection { background: #7cc4ff; color: #0a0e13; }
 
-@media print { header, footer, .no-print { display: none !important; } }
+@media print {
+  header, footer, .no-print { display: none !important; }
+  html, body { background: #fff; color: #111; }
+}

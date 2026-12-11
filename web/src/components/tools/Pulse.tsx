@@ -21,13 +21,13 @@ export default function Pulse() {
     tooltip: { trigger: "axis", ...tip, valueFormatter: (v: number) => (v == null ? "n/a" : METRIC[m].fmt(v)) },
     xAxis: { type: "category", data: P.map((p) => p.m), boundaryGap: false, ...axis, splitLine: { show: false }, axisLabel: { ...axis.axisLabel, interval: 11, formatter: (v: string) => v.slice(0, 4) } },
     yAxis: { type: "value", scale: true, ...axis, axisLine: { show: false }, axisLabel: { ...axis.axisLabel, formatter: (v: number) => METRIC[m].fmt(v) } },
-    series: [{ name: METRIC[m].label, type: "line", symbol: "none", smooth: 0.2, connectNulls: true, data: P.map((p) => p[m]), lineStyle: { color: "#1d1d1f", width: 1.6 }, areaStyle: { color: "rgba(29,29,31,0.04)" } }],
+    series: [{ name: METRIC[m].label, type: "line", symbol: "none", smooth: 0.2, connectNulls: true, data: P.map((p) => p[m]), lineStyle: { color: "#e8eef5", width: 1.6 }, areaStyle: { color: "rgba(232,238,245,0.04)" } }],
   }), [m, P]);
   const ys = keys(overview.cat_share["Finance"]);
   const cats = overview.categories;
   const stack = useMemo(() => ({
     grid: { left: 40, right: 16, top: 56, bottom: 28 },
-    legend: { top: 0, left: 0, icon: "rect", itemWidth: 10, itemHeight: 8, textStyle: { fontSize: 11, color: "#6e6e73" } },
+    legend: { top: 0, left: 0, icon: "rect", itemWidth: 10, itemHeight: 8, textStyle: { fontSize: 11, color: "#93a1b3" } },
     tooltip: { trigger: "axis", ...tip, valueFormatter: (v: number) => `${v} per 100` },
     xAxis: { type: "category", data: ys.map((y) => (y === "2026" ? "2026 Q1" : y)), ...axis, splitLine: { show: false } },
     yAxis: { type: "value", ...axis, axisLine: { show: false } },
@@ -81,7 +81,7 @@ export default function Pulse() {
                     <td className="py-2 pr-2 text-right tabular-nums text-mute">{r.share}%</td>
                     <td className="py-2 pr-2 text-right tabular-nums text-mute">{(r.median / 1000).toFixed(1)}k</td>
                     {["2023", "2024", "2025", "2026"].map((y) => (
-                      <td key={y} className="py-2 pl-2 text-right tabular-nums" style={{ background: `rgba(196,85,58,${Math.min(0.5, (r.ai_y[y] ?? 0) / mx / 2)})` }}>{r.ai_y[y] ?? ""}</td>
+                      <td key={y} className="py-2 pl-2 text-right tabular-nums" style={{ background: `rgba(255,122,102,${Math.min(0.5, (r.ai_y[y] ?? 0) / mx / 2)})` }}>{r.ai_y[y] ?? ""}</td>
                     ))}
                   </tr>
                 );
