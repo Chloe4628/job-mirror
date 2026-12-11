@@ -22,7 +22,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Link href="/explore/" className="hover:text-ink">Explore</Link>
               <Link href="/you/" className="hover:text-ink">For you</Link>
               <Link href="/employers/" className="hover:text-ink">For employers</Link>
-              <Link href="/method/" className="hover:text-ink">Method</Link>
             </nav>
           </div>
         </header>
