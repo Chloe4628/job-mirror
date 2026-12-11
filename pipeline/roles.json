@@ -1,0 +1,976 @@
+[
+ {
+  "id": "cashier",
+  "category": "Finance",
+  "name_zh": "出纳",
+  "name_en": "Cashier",
+  "blurb_en": "Handles cash, bank deposits and daily ledgers for a company.",
+  "pattern": "出纳",
+  "tasks": [
+   {
+    "re": "日记账|记账|流水记录|录入系统",
+    "level": "R",
+    "name_en": "Record cash and bank journals",
+    "why_en": "Fixed rules and digital inputs. Accounting software with bank feeds books these automatically."
+   },
+   {
+    "re": "对账|余额调节|核对",
+    "level": "R",
+    "name_en": "Reconcile bank statements",
+    "why_en": "Line-by-line matching. Auto-reconciliation tools already do this well."
+   },
+   {
+    "re": "审核|报销|票据|凭证",
+    "level": "Y",
+    "name_en": "Review expense claims and invoices",
+    "why_en": "OCR and rules catch most issues. Exceptions and compliance calls still need a person."
+   },
+   {
+    "re": "现金收付|现金.*管理|保险柜|清点|存取现金",
+    "level": "G",
+    "name_en": "Handle and safeguard cash",
+    "why_en": "Physical cash and the liability for it stay with a person."
+   },
+   {
+    "re": "银行.*事务|税务|开户|银行结算",
+    "level": "G",
+    "name_en": "Visit banks and tax offices",
+    "why_en": "Requires showing up in person, signing, or holding the security key."
+   },
+   {
+    "re": "报表|日报|月度|资金.*(?:计划|状况)",
+    "level": "R",
+    "name_en": "Prepare daily cash reports",
+    "why_en": "Template-based summaries that software can generate and annotate."
+   },
+   {
+    "re": "归档|装订|档案|保管",
+    "level": "Y",
+    "name_en": "File and archive records",
+    "why_en": "Digital filing is automatic. Paper records still need hands."
+   }
+  ]
+ },
+ {
+  "id": "accountant",
+  "category": "Finance",
+  "name_zh": "会计",
+  "name_en": "Accountant",
+  "blurb_en": "Keeps the books, closes the month and files taxes.",
+  "pattern": "会计|核算|账务|记账",
+  "tasks": [
+   {
+    "re": "凭证|账务处理|记账|总账",
+    "level": "R",
+    "name_en": "Post journal entries",
+    "why_en": "Standard entries follow clear rules and are increasingly generated automatically."
+   },
+   {
+    "re": "报表|财务报告",
+    "level": "R",
+    "name_en": "Prepare financial statements",
+    "why_en": "Pulling and summarizing figures is highly templated."
+   },
+   {
+    "re": "税务|纳税|申报|税",
+    "level": "Y",
+    "name_en": "File taxes and plan tax strategy",
+    "why_en": "Filing can be automated. Planning involves judgment and legal liability."
+   },
+   {
+    "re": "成本|预算|损益|分析",
+    "level": "Y",
+    "name_en": "Analyze costs and budgets",
+    "why_en": "Software produces the numbers fast. Explaining them to the business takes a person."
+   },
+   {
+    "re": "审计|内控|风险|制度",
+    "level": "G",
+    "name_en": "Support audits and internal controls",
+    "why_en": "Means talking to auditors and standing behind the conclusions."
+   },
+   {
+    "re": "审核|票据|报销|发票",
+    "level": "Y",
+    "name_en": "Check expenses and invoices",
+    "why_en": "Rules handle the first pass. Edge cases need human judgment."
+   },
+   {
+    "re": "沟通|协调|业务部门|支持",
+    "level": "G",
+    "name_en": "Advise other departments",
+    "why_en": "Explaining finance to colleagues depends on trust and context."
+   }
+  ]
+ },
+ {
+  "id": "telesales",
+  "category": "Sales & service",
+  "name_zh": "电话销售",
+  "name_en": "Telesales Rep",
+  "blurb_en": "Calls lists of prospects and closes sales by phone.",
+  "pattern": "电话销售|电销",
+  "tasks": [
+   {
+    "re": "名单|外呼|电话|筛选",
+    "level": "R",
+    "name_en": "Screen lists and make calls",
+    "why_en": "Voice bots can handle first-pass outbound calls in bulk."
+   },
+   {
+    "re": "介绍|话术|产品",
+    "level": "R",
+    "name_en": "Pitch with a standard script",
+    "why_en": "Scripted product explanations are easy to automate."
+   },
+   {
+    "re": "需求|挖掘",
+    "level": "Y",
+    "name_en": "Dig into customer needs",
+    "why_en": "Software helps prepare. Good follow-up questions come from people."
+   },
+   {
+    "re": "签约|签单|促成|成交|谈判",
+    "level": "G",
+    "name_en": "Negotiate and close",
+    "why_en": "Persuasion and trade-offs at the final step need a person."
+   },
+   {
+    "re": "录入|跟进|记录|信息",
+    "level": "R",
+    "name_en": "Log leads and follow-ups",
+    "why_en": "CRMs record and remind automatically."
+   },
+   {
+    "re": "维护|老客户|长期",
+    "level": "G",
+    "name_en": "Look after repeat clients",
+    "why_en": "Ongoing relationships rely on trust."
+   }
+  ]
+ },
+ {
+  "id": "cs",
+  "category": "Sales & service",
+  "name_zh": "客服专员",
+  "name_en": "Customer Service Rep",
+  "blurb_en": "Answers customers by phone and chat and resolves their problems.",
+  "pattern": "客服|客户服务",
+  "tasks": [
+   {
+    "re": "在线|咨询|解答|答复|回复",
+    "level": "R",
+    "name_en": "Answer routine questions online",
+    "why_en": "Chatbots and knowledge bases already cover most common questions."
+   },
+   {
+    "re": "回访|满意度|调查",
+    "level": "R",
+    "name_en": "Run follow-up and satisfaction calls",
+    "why_en": "Voice bots can place these calls at scale and log the answers."
+   },
+   {
+    "re": "记录|工单|录入|整理",
+    "level": "R",
+    "name_en": "Log and tag tickets",
+    "why_en": "Conversations can be transcribed, tagged and turned into tickets automatically."
+   },
+   {
+    "re": "投诉|纠纷|异议|安抚",
+    "level": "G",
+    "name_en": "Handle complaints and disputes",
+    "why_en": "Calming people down and deciding on concessions needs a person."
+   },
+   {
+    "re": "协调|跟进|解决.*问题|反馈",
+    "level": "Y",
+    "name_en": "Troubleshoot complex cases",
+    "why_en": "Software finds candidate fixes. Pushing other teams to act still takes a person."
+   },
+   {
+    "re": "维护|关系|长期合作",
+    "level": "G",
+    "name_en": "Maintain customer relationships",
+    "why_en": "Long-term trust is built by people."
+   },
+   {
+    "re": "收集.*(?:建议|反馈|意见)|产品功能",
+    "level": "Y",
+    "name_en": "Collect product feedback",
+    "why_en": "Software can cluster feedback. Deciding what matters is a human call."
+   }
+  ]
+ },
+ {
+  "id": "trade",
+  "category": "Sales & service",
+  "name_zh": "外贸业务员",
+  "name_en": "Foreign Trade Rep",
+  "blurb_en": "Wins overseas buyers and moves export orders from quote to shipment.",
+  "pattern": "外贸|跨境",
+  "tasks": [
+   {
+    "re": "询盘|邮件|英语|英文|回复",
+    "level": "R",
+    "name_en": "Reply to inquiries in English",
+    "why_en": "Machine translation and writing assistants are already very good."
+   },
+   {
+    "re": "开拓|开发|寻找|渠道|调研",
+    "level": "Y",
+    "name_en": "Find buyers and channels",
+    "why_en": "Software can gather leads in bulk. Choosing the right ones is a judgment call."
+   },
+   {
+    "re": "谈判|签订|合同|报价",
+    "level": "G",
+    "name_en": "Negotiate prices and contracts",
+    "why_en": "Pricing and contract liability stay with a person."
+   },
+   {
+    "re": "订单|跟进|单证|报关|物流|发货",
+    "level": "Y",
+    "name_en": "Track orders and shipping papers",
+    "why_en": "Documents generate automatically. Problems still need someone to sort them out."
+   },
+   {
+    "re": "维护|售后|关系|满意",
+    "level": "G",
+    "name_en": "Keep clients happy after sale",
+    "why_en": "Cross-cultural trust is built by people."
+   },
+   {
+    "re": "展会|出差|拜访",
+    "level": "G",
+    "name_en": "Attend trade fairs and visit clients",
+    "why_en": "You have to be there."
+   }
+  ]
+ },
+ {
+  "id": "hr",
+  "category": "People & admin",
+  "name_zh": "招聘/人事专员",
+  "name_en": "HR & Recruiting Specialist",
+  "blurb_en": "Finds candidates, runs onboarding and keeps payroll records straight.",
+  "pattern": "招聘|人事|HR|人力资源",
+  "tasks": [
+   {
+    "re": "发布|筛选|简历",
+    "level": "R",
+    "name_en": "Post jobs and screen resumes",
+    "why_en": "Resume parsing and first-round matching are widely automated."
+   },
+   {
+    "re": "邀约|面试安排|安排面试|约面",
+    "level": "R",
+    "name_en": "Schedule interviews",
+    "why_en": "Calendar coordination and reminders are handled by tools."
+   },
+   {
+    "re": "面试|评估|甄选|录用",
+    "level": "G",
+    "name_en": "Interview and make hiring calls",
+    "why_en": "Judging people and owning the hire stays human."
+   },
+   {
+    "re": "考勤|薪酬|工资|社保|核算",
+    "level": "R",
+    "name_en": "Track attendance and run payroll",
+    "why_en": "Rule-based calculations that HR systems complete on their own."
+   },
+   {
+    "re": "入职|离职|档案|合同|手续",
+    "level": "Y",
+    "name_en": "Process onboarding and exits",
+    "why_en": "Mostly online workflows, with exceptions handled by a person."
+   },
+   {
+    "re": "员工关系|沟通|关怀|活动|文化",
+    "level": "G",
+    "name_en": "Manage employee relations",
+    "why_en": "Resolving conflict and keeping morale up depends on people."
+   },
+   {
+    "re": "制度|流程|规章|体系",
+    "level": "Y",
+    "name_en": "Write policies and processes",
+    "why_en": "Software can draft them. Making them fit the company takes a person."
+   }
+  ]
+ },
+ {
+  "id": "admin",
+  "category": "People & admin",
+  "name_zh": "行政/文员",
+  "name_en": "Office Administrator",
+  "blurb_en": "Runs the front desk, supplies, meetings and paperwork.",
+  "pattern": "行政|前台|文员",
+  "tasks": [
+   {
+    "re": "文件|文档|资料|起草|整理",
+    "level": "R",
+    "name_en": "Draft and organize documents",
+    "why_en": "Drafting, formatting and summarizing are what generative tools do best."
+   },
+   {
+    "re": "考勤|统计|报表",
+    "level": "R",
+    "name_en": "Compile attendance and stats",
+    "why_en": "Rule-based counting that runs automatically."
+   },
+   {
+    "re": "会议|纪要",
+    "level": "Y",
+    "name_en": "Organize meetings and take minutes",
+    "why_en": "Minutes can be generated. Running the room cannot."
+   },
+   {
+    "re": "接待|前台|访客|来访",
+    "level": "G",
+    "name_en": "Greet visitors at the front desk",
+    "why_en": "Face-to-face reception and on-the-spot problem solving."
+   },
+   {
+    "re": "采购|办公用品|资产|设备",
+    "level": "Y",
+    "name_en": "Buy supplies and track assets",
+    "why_en": "Ordering and price checks automate easily. Vendor relationships do not."
+   },
+   {
+    "re": "后勤|环境|维护|保障",
+    "level": "G",
+    "name_en": "Keep the office running",
+    "why_en": "Physical upkeep that requires someone on site."
+   },
+   {
+    "re": "活动|团建",
+    "level": "G",
+    "name_en": "Plan team events",
+    "why_en": "Organizing and hosting people in person."
+   }
+  ]
+ },
+ {
+  "id": "newmedia",
+  "category": "Marketing & design",
+  "name_zh": "新媒体运营",
+  "name_en": "Social Media Operator",
+  "blurb_en": "Writes posts, edits short videos and grows brand accounts.",
+  "pattern": "新媒体|短视频|自媒体|内容运营",
+  "tasks": [
+   {
+    "re": "文案|撰写|内容|编辑|选题",
+    "level": "Y",
+    "name_en": "Write posts and copy",
+    "why_en": "Drafts come cheap now. Brand voice and judgment still need an editor."
+   },
+   {
+    "re": "拍摄|剪辑|视频",
+    "level": "Y",
+    "name_en": "Shoot and edit short video",
+    "why_en": "Editing tools are improving fast. Ideas and on-camera presence remain human."
+   },
+   {
+    "re": "日常|发布|更新|维护|账号",
+    "level": "R",
+    "name_en": "Publish and maintain accounts",
+    "why_en": "Scheduling and basic replies can run on autopilot."
+   },
+   {
+    "re": "数据|分析|报告|复盘",
+    "level": "R",
+    "name_en": "Analyze performance and report",
+    "why_en": "Pulling platform data and writing reports is largely automated."
+   },
+   {
+    "re": "策划|活动|推广",
+    "level": "Y",
+    "name_en": "Plan campaigns",
+    "why_en": "Software can propose a plan. Pulling resources together takes a person."
+   },
+   {
+    "re": "社群|粉丝|用户|互动",
+    "level": "Y",
+    "name_en": "Run communities and engage fans",
+    "why_en": "Bots can reply. A community needs a real host."
+   },
+   {
+    "re": "合作|达人|KOL|商务|对接",
+    "level": "G",
+    "name_en": "Work with partners and creators",
+    "why_en": "Negotiation and relationships depend on people."
+   }
+  ]
+ },
+ {
+  "id": "pm",
+  "category": "Tech & data",
+  "name_zh": "产品经理",
+  "name_en": "Product Manager",
+  "blurb_en": "Decides what to build, writes the specs and gets the team to ship it.",
+  "pattern": "产品经理|产品专员|产品助理|产品运营",
+  "tasks": [
+   {
+    "re": "需求|调研|用户研究",
+    "level": "Y",
+    "name_en": "Research user needs",
+    "why_en": "Software clusters feedback. Deciding what matters is human."
+   },
+   {
+    "re": "原型|PRD|文档|需求文档",
+    "level": "Y",
+    "name_en": "Write specs and prototypes",
+    "why_en": "Drafts and mockups generate quickly. Trade-offs are yours."
+   },
+   {
+    "re": "规划|路线图|版本",
+    "level": "G",
+    "name_en": "Plan the roadmap",
+    "why_en": "Prioritizing under uncertainty is the core of the job."
+   },
+   {
+    "re": "协调|推进|跟进|沟通",
+    "level": "G",
+    "name_en": "Coordinate design, engineering and business",
+    "why_en": "Getting people aligned depends on trust."
+   },
+   {
+    "re": "数据|分析|指标",
+    "level": "R",
+    "name_en": "Track product metrics",
+    "why_en": "Dashboards and alerts are automated."
+   },
+   {
+    "re": "竞品|市场",
+    "level": "Y",
+    "name_en": "Analyze competitors",
+    "why_en": "Tools gather information. Reading strategy takes judgment."
+   }
+  ]
+ },
+ {
+  "id": "data",
+  "category": "Tech & data",
+  "name_zh": "数据分析师",
+  "name_en": "Data Analyst",
+  "blurb_en": "Pulls data, builds reports and explains what the numbers mean.",
+  "pattern": "数据分析",
+  "tasks": [
+   {
+    "re": "清洗|提取|取数|SQL|sql",
+    "level": "R",
+    "name_en": "Clean and pull data",
+    "why_en": "Assistants write the SQL and cleaning scripts."
+   },
+   {
+    "re": "报表|看板|可视化|BI",
+    "level": "R",
+    "name_en": "Build reports and dashboards",
+    "why_en": "Automated reporting and generated charts are standard."
+   },
+   {
+    "re": "分析|洞察|诊断|建议",
+    "level": "Y",
+    "name_en": "Find business insights",
+    "why_en": "Tools produce a first read. Business judgment comes from people."
+   },
+   {
+    "re": "指标|体系|规划|战略",
+    "level": "G",
+    "name_en": "Define metrics and data plans",
+    "why_en": "Requires knowing the goals and owning the definitions."
+   },
+   {
+    "re": "模型|建模|预测|算法",
+    "level": "Y",
+    "name_en": "Model and forecast",
+    "why_en": "AutoML builds most models. Choosing the question and explaining results is human."
+   },
+   {
+    "re": "沟通|汇报|协作|推动",
+    "level": "G",
+    "name_en": "Present findings to stakeholders",
+    "why_en": "Influencing decisions depends on people."
+   }
+  ]
+ },
+ {
+  "id": "dev",
+  "category": "Tech & data",
+  "name_zh": "软件开发工程师",
+  "name_en": "Software Developer",
+  "blurb_en": "Builds and maintains web and backend systems.",
+  "pattern": "开发工程师|Java|前端|后端|程序员|Python",
+  "tasks": [
+   {
+    "re": "编写|编码|开发|代码",
+    "level": "Y",
+    "name_en": "Write application code",
+    "why_en": "Coding assistants write a lot of it. Correctness and architecture remain your responsibility."
+   },
+   {
+    "re": "测试|调试|bug|Bug|BUG",
+    "level": "Y",
+    "name_en": "Test and debug",
+    "why_en": "Tools write tests and point at bugs. Hard failures still need a person."
+   },
+   {
+    "re": "需求|设计|架构|方案",
+    "level": "G",
+    "name_en": "Analyze requirements and design systems",
+    "why_en": "Understanding the business and making trade-offs is human work."
+   },
+   {
+    "re": "文档",
+    "level": "R",
+    "name_en": "Write documentation",
+    "why_en": "API docs and READMEs can be generated."
+   },
+   {
+    "re": "维护|优化|性能|稳定",
+    "level": "Y",
+    "name_en": "Maintain and optimize systems",
+    "why_en": "Tools suggest fixes. Production decisions are yours."
+   },
+   {
+    "re": "沟通|协作|配合|团队",
+    "level": "G",
+    "name_en": "Coordinate with other teams",
+    "why_en": "Aligning goals and getting things shipped depends on people."
+   }
+  ]
+ },
+ {
+  "id": "engineer",
+  "category": "Tech & data",
+  "name_zh": "机械 / 电气工程师",
+  "name_en": "Mechanical & Electrical Engineer",
+  "blurb_en": "Designs equipment, draws plans and solves problems on site.",
+  "pattern": "机械工程师|电气工程师|结构工程师|自动化工程师|设备工程师|工艺工程师|机械设计|电气设计",
+  "tasks": [
+   {
+    "re": "设计|方案|选型",
+    "level": "Y",
+    "name_en": "Design machines and systems",
+    "why_en": "Generative design suggests options. Engineering sign-off stays human."
+   },
+   {
+    "re": "图纸|CAD|SolidWorks|制图|绘图",
+    "level": "Y",
+    "name_en": "Produce drawings",
+    "why_en": "CAD tools automate much of the drafting."
+   },
+   {
+    "re": "调试|安装|现场",
+    "level": "G",
+    "name_en": "Install and commission on site",
+    "why_en": "Hands-on work at the machine."
+   },
+   {
+    "re": "故障|维修|维护|排查",
+    "level": "G",
+    "name_en": "Troubleshoot failures",
+    "why_en": "Diagnosis on real equipment needs a person."
+   },
+   {
+    "re": "BOM|物料|清单",
+    "level": "R",
+    "name_en": "Prepare bills of materials",
+    "why_en": "Generated from the design model."
+   },
+   {
+    "re": "文档|报告|技术资料",
+    "level": "R",
+    "name_en": "Write technical documents",
+    "why_en": "Drafting documentation automates well."
+   },
+   {
+    "re": "改进|优化|降本",
+    "level": "Y",
+    "name_en": "Improve processes and cut cost",
+    "why_en": "Analysis tools help. Changes on the line need an engineer."
+   }
+  ]
+ },
+ {
+  "id": "designer",
+  "category": "Marketing & design",
+  "name_zh": "平面设计师",
+  "name_en": "Graphic Designer",
+  "blurb_en": "Produces posters, product images and brand visuals.",
+  "pattern": "设计师|美工|平面设计",
+  "tasks": [
+   {
+    "re": "海报|物料|宣传|平面|画册",
+    "level": "R",
+    "name_en": "Design posters and print materials",
+    "why_en": "Image generators turn these around in minutes."
+   },
+   {
+    "re": "主图|详情页|电商|店铺|美工",
+    "level": "R",
+    "name_en": "Make product images and store pages",
+    "why_en": "Generated product imagery is already used at scale."
+   },
+   {
+    "re": "品牌|视觉|VI|logo|LOGO|标识",
+    "level": "G",
+    "name_en": "Build brand identity",
+    "why_en": "Positioning and taste are human decisions."
+   },
+   {
+    "re": "界面|UI|交互|网页|网站",
+    "level": "Y",
+    "name_en": "Design interfaces",
+    "why_en": "Tools offer layouts. Experience trade-offs need a designer."
+   },
+   {
+    "re": "沟通|提案|客户|需求",
+    "level": "G",
+    "name_en": "Meet clients and pitch ideas",
+    "why_en": "Reading what a client wants and winning them over is personal."
+   },
+   {
+    "re": "修图|处理|素材|PS|Photoshop",
+    "level": "R",
+    "name_en": "Retouch and prepare assets",
+    "why_en": "Retouching and cut-outs are mature automated features."
+   }
+  ]
+ },
+ {
+  "id": "qc",
+  "category": "Operations",
+  "name_zh": "质检员",
+  "name_en": "Quality Inspector",
+  "blurb_en": "Checks materials and finished goods against spec on the factory floor.",
+  "pattern": "质检|品检|QC",
+  "tasks": [
+   {
+    "re": "外观|尺寸|检验|检测|测量",
+    "level": "Y",
+    "name_en": "Inspect appearance and dimensions",
+    "why_en": "Machine vision has replaced part of this on standardized lines."
+   },
+   {
+    "re": "记录|报表|报告|统计",
+    "level": "R",
+    "name_en": "Record results and reports",
+    "why_en": "Data can be captured and reported automatically."
+   },
+   {
+    "re": "来料|成品|抽检|巡检|首检",
+    "level": "Y",
+    "name_en": "Sample incoming and finished goods",
+    "why_en": "Automated testing is spreading. Non-standard items still need people."
+   },
+   {
+    "re": "不合格|不良|异常|处理",
+    "level": "G",
+    "name_en": "Handle defective products",
+    "why_en": "Ruling on defects and acting on the floor carries accountability."
+   },
+   {
+    "re": "分析|改善|改进|纠正",
+    "level": "Y",
+    "name_en": "Analyze and fix quality issues",
+    "why_en": "Software helps trace causes. Making fixes stick takes a person."
+   },
+   {
+    "re": "体系|标准|ISO|规范",
+    "level": "G",
+    "name_en": "Apply standards and certifications",
+    "why_en": "Audits and external certification need a responsible person."
+   }
+  ]
+ },
+ {
+  "id": "purchasing",
+  "category": "Operations",
+  "name_zh": "采购专员",
+  "name_en": "Purchasing Specialist",
+  "blurb_en": "Sources suppliers, negotiates prices and keeps materials arriving on time.",
+  "pattern": "采购",
+  "tasks": [
+   {
+    "re": "询价|比价|报价",
+    "level": "R",
+    "name_en": "Collect and compare quotes",
+    "why_en": "Price comparison across suppliers is easy to automate."
+   },
+   {
+    "re": "供应商.*(开发|评估|管理)|寻找供应商|开发供应商",
+    "level": "Y",
+    "name_en": "Find and evaluate suppliers",
+    "why_en": "Software shortlists. Site visits and judgment stay human."
+   },
+   {
+    "re": "谈判|议价|合同",
+    "level": "G",
+    "name_en": "Negotiate prices and contracts",
+    "why_en": "Bargaining and contract liability stay with a person."
+   },
+   {
+    "re": "订单|下单|跟单|交期|到货",
+    "level": "R",
+    "name_en": "Place and track purchase orders",
+    "why_en": "ERP systems raise and track orders automatically."
+   },
+   {
+    "re": "库存|计划|需求",
+    "level": "Y",
+    "name_en": "Plan demand and stock",
+    "why_en": "Forecasts come from software. Exceptions need a buyer."
+   },
+   {
+    "re": "异常|质量|退货|对账",
+    "level": "Y",
+    "name_en": "Resolve delivery and quality issues",
+    "why_en": "Tools flag problems. Sorting them out takes calls."
+   }
+  ]
+ },
+ {
+  "id": "warehouse",
+  "category": "Operations",
+  "name_zh": "仓库管理员",
+  "name_en": "Warehouse Keeper",
+  "blurb_en": "Receives, stores and ships goods and keeps the stock count right.",
+  "pattern": "仓库|仓管|库管|仓储",
+  "tasks": [
+   {
+    "re": "入库|出库|收货|发货",
+    "level": "G",
+    "name_en": "Receive and ship goods",
+    "why_en": "Physical handling on the floor."
+   },
+   {
+    "re": "盘点|清点",
+    "level": "Y",
+    "name_en": "Count stock",
+    "why_en": "Scanners and RFID speed this up. Someone still walks the aisles."
+   },
+   {
+    "re": "账|系统|录入|单据",
+    "level": "R",
+    "name_en": "Keep stock records",
+    "why_en": "Inventory systems update records as goods move."
+   },
+   {
+    "re": "报表|统计",
+    "level": "R",
+    "name_en": "Report stock levels",
+    "why_en": "Generated directly from the system."
+   },
+   {
+    "re": "整理|摆放|5S|安全",
+    "level": "G",
+    "name_en": "Organize and keep the space safe",
+    "why_en": "Physical upkeep on site."
+   },
+   {
+    "re": "叉车|搬运|装卸",
+    "level": "G",
+    "name_en": "Move goods and run equipment",
+    "why_en": "Hands-on work, partly mechanized in large warehouses."
+   }
+  ]
+ },
+ {
+  "id": "driver",
+  "category": "Operations",
+  "name_zh": "司机",
+  "name_en": "Driver",
+  "blurb_en": "Drives goods or people and keeps the vehicle in shape.",
+  "pattern": "司机|驾驶员",
+  "tasks": [
+   {
+    "re": "驾驶|运输|送货|配送|接送",
+    "level": "G",
+    "name_en": "Drive and deliver",
+    "why_en": "Autonomous driving is limited to trials. Road work stays human for now."
+   },
+   {
+    "re": "装卸|搬运",
+    "level": "G",
+    "name_en": "Load and unload",
+    "why_en": "Physical work at each stop."
+   },
+   {
+    "re": "保养|维护|检查车辆|车辆",
+    "level": "G",
+    "name_en": "Maintain the vehicle",
+    "why_en": "Hands-on checks and repairs."
+   },
+   {
+    "re": "路线|调度|规划",
+    "level": "R",
+    "name_en": "Plan routes",
+    "why_en": "Navigation and dispatch software already do this."
+   },
+   {
+    "re": "单据|签收|记录",
+    "level": "R",
+    "name_en": "Handle delivery paperwork",
+    "why_en": "Digital signatures and apps replace paper."
+   },
+   {
+    "re": "安全|遵守|交通",
+    "level": "G",
+    "name_en": "Drive safely and follow rules",
+    "why_en": "Responsibility on the road rests with the driver."
+   }
+  ]
+ },
+ {
+  "id": "worker",
+  "category": "Operations",
+  "name_zh": "普工 / 操作工",
+  "name_en": "Production Worker",
+  "blurb_en": "Runs machines and assembles products on a factory line.",
+  "pattern": "普工|操作工|作业员|装配工|包装工|流水线",
+  "tasks": [
+   {
+    "re": "操作|机器|设备|机台",
+    "level": "Y",
+    "name_en": "Operate machines",
+    "why_en": "Automation is spreading line by line. Many stations still need an operator."
+   },
+   {
+    "re": "装配|组装|包装",
+    "level": "G",
+    "name_en": "Assemble and pack products",
+    "why_en": "Dexterous handwork is costly to automate on small runs."
+   },
+   {
+    "re": "检查|检验|自检",
+    "level": "Y",
+    "name_en": "Check own output",
+    "why_en": "Vision systems catch more defects. Operators still check."
+   },
+   {
+    "re": "记录|报表|填写",
+    "level": "R",
+    "name_en": "Fill in production records",
+    "why_en": "Machines can log output directly."
+   },
+   {
+    "re": "5S|清洁|卫生|安全",
+    "level": "G",
+    "name_en": "Keep the station clean and safe",
+    "why_en": "Physical work on the floor."
+   },
+   {
+    "re": "倒班|夜班|加班",
+    "level": "G",
+    "name_en": "Work shifts",
+    "why_en": "Presence is the job."
+   }
+  ]
+ },
+ {
+  "id": "teacher",
+  "category": "Education",
+  "name_zh": "教师 / 培训师",
+  "name_en": "Teacher",
+  "blurb_en": "Prepares lessons, teaches classes and follows each student.",
+  "pattern": "教师|老师|讲师|培训师|助教",
+  "tasks": [
+   {
+    "re": "备课|教案|课件",
+    "level": "Y",
+    "name_en": "Prepare lessons and slides",
+    "why_en": "Generators draft materials fast. Fitting them to a class is the teacher."
+   },
+   {
+    "re": "授课|上课|讲课|教学",
+    "level": "G",
+    "name_en": "Teach in class",
+    "why_en": "Holding a room and adapting live is human work."
+   },
+   {
+    "re": "批改|作业|试卷|考试",
+    "level": "R",
+    "name_en": "Grade homework and tests",
+    "why_en": "Objective questions grade automatically, essays increasingly so."
+   },
+   {
+    "re": "家长|沟通|家校",
+    "level": "G",
+    "name_en": "Talk with parents",
+    "why_en": "Trust and difficult conversations stay personal."
+   },
+   {
+    "re": "辅导|答疑|学情|跟进",
+    "level": "Y",
+    "name_en": "Tutor and track progress",
+    "why_en": "Software tracks progress. Motivation comes from people."
+   },
+   {
+    "re": "教研|课程研发|课程设计",
+    "level": "Y",
+    "name_en": "Develop curriculum",
+    "why_en": "Tools help draft. Pedagogy is a judgment call."
+   },
+   {
+    "re": "招生|续费|咨询",
+    "level": "G",
+    "name_en": "Enrol and retain students",
+    "why_en": "Selling to families depends on relationships."
+   }
+  ]
+ },
+ {
+  "id": "sales",
+  "category": "Sales & service",
+  "name_zh": "销售代表",
+  "name_en": "Sales Representative",
+  "blurb_en": "Finds customers, visits them and closes deals against a monthly target.",
+  "pattern": "销售|业务员|业务代表|客户经理|置业顾问|销售顾问",
+  "tasks": [
+   {
+    "re": "开发|拓展|开拓|寻找",
+    "level": "Y",
+    "name_en": "Prospect for new customers",
+    "why_en": "Software finds and scores leads. Choosing whom to chase is still judgment."
+   },
+   {
+    "re": "拜访|上门|出差|走访",
+    "level": "G",
+    "name_en": "Visit customers in person",
+    "why_en": "Face-to-face selling needs someone in the room."
+   },
+   {
+    "re": "谈判|签约|签订|成交|促成",
+    "level": "G",
+    "name_en": "Negotiate and close deals",
+    "why_en": "Persuasion and concessions at the final step stay human."
+   },
+   {
+    "re": "报价|方案|介绍产品|产品介绍",
+    "level": "Y",
+    "name_en": "Prepare quotes and proposals",
+    "why_en": "Drafts generate quickly. Pricing calls need a person."
+   },
+   {
+    "re": "维护|回访|关系|老客户",
+    "level": "G",
+    "name_en": "Maintain client relationships",
+    "why_en": "Repeat business rests on trust."
+   },
+   {
+    "re": "录入|报表|CRM|记录|统计",
+    "level": "R",
+    "name_en": "Log activity and report numbers",
+    "why_en": "CRMs record and summarize automatically."
+   },
+   {
+    "re": "回款|收款|账款",
+    "level": "Y",
+    "name_en": "Chase payments",
+    "why_en": "Reminders automate. Difficult conversations do not."
+   }
+  ]
+ }
+]

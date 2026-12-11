@@ -1,18 +1,19 @@
-import { data, LIGHT } from "@/lib/data";
+import { overview, model, roles, LIGHT } from "@/lib/data";
 
 export const metadata = { title: "Method · JobMirror" };
 
 const steps = [
-  ["Sample", "The raw files hold roughly 222 GB of postings. From each year we read 300 consecutive records at 200 evenly spaced points, giving 60,000 postings per year and 420,000 in total. The raw data never leaves the laptop it lives on."],
-  ["Group titles", "Job titles on Chinese platforms are messy (one reads, in translation, “200k a year + sales + housing provided”). Keyword rules collapse them into twelve role families."],
-  ["List the tasks", "We read the most frequent responsibility lines for each role and wrote down six or seven recurring tasks, each with a set of keywords. Frequency is the share of postings that match those keywords."],
+  ["Sample", `The raw files hold roughly 222 GB of postings. From each year we read short runs of consecutive records at 800 evenly spaced points, about 200,000 postings per year and ${(overview.meta.rows / 1e6).toFixed(1)} million in total. The raw data stays on the laptop it lives on. Only counts, medians and shares leave it.`],
+  ["Group titles", `Job titles are messy (one reads, in translation, “200k a year + sales + housing provided”). Keyword rules sort them into ${roles.length} roles across seven fields. The first matching rule wins, so a “sales assistant” counts as admin, not sales.`],
+  ["List the tasks", "For each role we read the most frequent responsibility lines and wrote down six or seven recurring tasks, each with a set of keywords. A task's frequency is the share of descriptions that match its keywords."],
   ["Grade each task", "Three questions decide the color. Are the rules clear? Are inputs already digital? Does it need presence, trust, or accountability? The answer is one of three grades, never a percentage."],
-  ["Read the market", "For every role: its share of postings by year, median posted salary, education and experience asked for, and how often the description names AI tools."],
-  ["Suggest a move", "Each role has three plausible neighbors. They are ranked by text similarity between postings, the gain in human-led work, and demand growth. Skills that the target asks for far more often become the list of things to learn."],
+  ["Tag skills and benefits", `${overview.skills.length} skills and eight benefits are tagged with keyword patterns. A skill's pay premium compares postings in the same role, with and without it.`],
+  ["Model pay", `A log-linear model on ${model.n.toLocaleString()} postings since 2024 explains pay by role, city, education, experience, company size and year. It accounts for ${Math.round(model.r2 * 100)}% of the variation in posted pay. The calculator ranges are the middle half of each role's residuals.`],
+  ["Suggest a move", "Neighboring roles are ranked by how closely their skill requirements match, with similar education asked for, and by how much less of the work is automatable. Skills the target asks for at least twice as often become the list of things to learn."],
 ];
 
 export default function Method() {
-  const cov = data.overview.desc_coverage;
+  const cov = overview.desc_coverage;
   return (
     <div>
       <div className="h-[300px] bg-cover bg-center" style={{ backgroundImage: `url(${LIGHT})` }} />
@@ -24,8 +25,7 @@ export default function Method() {
           {Object.entries(cov).map(([y, v]) => (
             <div key={y} className="border-line py-4 [&:not(:first-child)]:border-l">
               <div className="serif text-[22px]">{y}</div>
-              <div className="mt-1 text-[11px] text-mute">{data.overview.file_gb[y]} GB</div>
-              <div className="text-[11px] text-mute">{Math.round(v)}% with text</div>
+              <div className="mt-1 text-[11px] text-mute">{Math.round(v)}% with text</div>
             </div>
           ))}
         </div>

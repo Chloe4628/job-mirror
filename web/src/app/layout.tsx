@@ -7,7 +7,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "JobMirror",
-  description: "See which parts of your job software can already do, based on 420,000 real job postings.",
+  description: "See which parts of your job software can already do, based on 1.3 million real job postings.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -17,8 +17,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/80 backdrop-blur-md">
           <div className="mx-auto flex h-12 max-w-[1120px] items-center justify-between px-6 text-[13px]">
             <Link href="/" className="serif text-[22px] leading-none tracking-tight">JobMirror</Link>
-            <nav className="flex gap-7 text-mute">
-              <Link href="/#roles" className="hover:text-ink">Roles</Link>
+            <nav className="flex gap-5 text-mute md:gap-7">
+              <Link href="/explore/" className="hover:text-ink">Explore</Link>
+              <Link href="/you/" className="hover:text-ink">For you</Link>
               <Link href="/employers/" className="hover:text-ink">For employers</Link>
               <Link href="/method/" className="hover:text-ink">Method</Link>
             </nav>

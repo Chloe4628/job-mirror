@@ -1,15 +1,15 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { matchFamily, families } from "@/lib/data";
+import { matchRole, roles } from "@/lib/data";
 
-const EXAMPLES = ["Cashier", "Customer service", "Social media", "Developer", "Designer"];
+const EXAMPLES = ["Accountant", "Customer service", "Teacher", "Developer", "Driver"];
 
 export default function Search() {
   const [q, setQ] = useState("");
   const [miss, setMiss] = useState(false);
   const router = useRouter();
-  const hits = matchFamily(q).slice(0, 3);
+  const hits = matchRole(q).slice(0, 3);
   const go = (id: string) => router.push(`/role/${id}/`);
   const submit = () => (hits[0] ? go(hits[0].id) : setMiss(true));
   return (
@@ -36,7 +36,7 @@ export default function Search() {
             ))}
           </span>
         )}
-        {miss && <span>We have not covered that role yet. The {families.length} roles we have are listed below.</span>}
+        {miss && <span>We have not covered that role yet. Browse all {roles.length} roles below.</span>}
         {!q && (
           <span>
             Try{" "}
